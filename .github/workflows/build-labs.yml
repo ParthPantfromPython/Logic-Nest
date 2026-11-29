@@ -1,0 +1,126 @@
+name: Build Logic Nest Labs Apps
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "lab.html"
+      - "lab-next.html"
+      - "lab-ultra.html"
+      - "apps/labs-suite/**"
+      - "apps/labs-desktop/**"
+      - "apps/labs-android/**"
+      - ".github/workflows/build-labs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: logic-nest-labs-build
+  cancel-in-progress: false
+
+jobs:
+  android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Stage all three labs into the Android app
+        run: |
+          mkdir -p apps/labs-android/app/src/main/assets
+          cp apps/labs-suite/index.html apps/labs-android/app/src/main/assets/index.html
+          cp lab.html lab-next.html lab-ultra.html apps/labs-android/app/src/main/assets/
+          cp Gemini_Generated_Image_f72yx0f72yx0f72y.png apps/labs-android/app/src/main/assets/ 2>/dev/null || true
+      - name: Build APK
+        run: gradle --no-daemon --stacktrace --project-dir apps/labs-android assembleDebug
+      - name: Prepare APK
+        run: |
+          mkdir -p release-assets
+          cp apps/labs-android/app/build/outputs/apk/debug/app-debug.apk release-assets/LogicNestLabs.apk
+          test -s release-assets/LogicNestLabs.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LogicNestLabs-Android-APK
+          path: release-assets/LogicNestLabs.apk
+          if-no-files-found: error
+          retention-days: 30
+
+  windows:
+    name: Build Windows Installer
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: apps/labs-desktop/package.json
+      - name: Stage all three labs into the desktop app
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force apps/labs-desktop/suite | Out-Null
+          Copy-Item apps/labs-suite/index.html apps/labs-desktop/suite/index.html
+          Copy-Item lab.html,lab-next.html,lab-ultra.html apps/labs-desktop/suite/
+          if (Test-Path Gemini_Generated_Image_f72yx0f72yx0f72y.png) {
+            Copy-Item Gemini_Generated_Image_f72yx0f72yx0f72y.png apps/labs-desktop/suite/
+          }
+      - name: Install desktop packaging dependencies
+        working-directory: apps/labs-desktop
+        run: npm install
+      - name: Build Windows installer
+        working-directory: apps/labs-desktop
+        run: npx electron-builder --win nsis --x64
+      - name: Prepare installer
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem apps/labs-desktop/dist -Filter "*Setup.exe" | Select-Object -First 1
+          if (-not $installer) { throw "Windows installer was not produced." }
+          New-Item -ItemType Directory -Force release-assets | Out-Null
+          Copy-Item $installer.FullName release-assets/LogicNestLabs-Setup.exe
+          if ((Get-Item release-assets/LogicNestLabs-Setup.exe).Length -lt 1000000) { throw "Installer is unexpectedly small." }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LogicNestLabs-Windows-Installer
+          path: release-assets/LogicNestLabs-Setup.exe
+          if-no-files-found: error
+          retention-days: 30
+
+  publish:
+    name: Publish permanent APK and EXE downloads
+    needs: [android, windows]
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: Verify both installers
+        run: |
+          test -s release-assets/LogicNestLabs.apk
+          test -s release-assets/LogicNestLabs-Setup.exe
+          ls -lh release-assets
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: logic-nest-labs-build-${{ github.run_number }}
+          name: Logic Nest Labs Build ${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          files: |
+            release-assets/LogicNestLabs.apk
+            release-assets/LogicNestLabs-Setup.exe
+          make_latest: true
+          generate_release_notes: true
