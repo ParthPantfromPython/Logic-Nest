@@ -84,7 +84,7 @@ jobs:
       - name: Prepare installer
         shell: pwsh
         run: |
-          $installer = Get-ChildItem apps/labs-desktop/dist -Filter "*Setup.exe" | Select-Object -First 1
+          $installer = Get-ChildItem apps/labs-desktop/dist -Filter "*.exe" | Where-Object { $_.Name -match "Setup.*\.exe$" } | Select-Object -First 1
           if (-not $installer) { throw "Windows installer was not produced." }
           New-Item -ItemType Directory -Force release-assets | Out-Null
           Copy-Item $installer.FullName release-assets/LogicNestLabs-Setup.exe
