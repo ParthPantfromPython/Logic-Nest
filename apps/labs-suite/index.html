@@ -6,10 +6,13 @@
 <main class="wrap"><section class="hero"><div><div class="eyebrow">CREATIVE ENGINEERING SUITE</div><h1>Choose your workspace.</h1><p class="sub">Three generations of the Logic Nest Lab in one installable studio. Switch workspaces without losing the original tools and workflows.</p></div></section>
 <nav class="tabs" aria-label="Choose lab"><button class="tab active" data-lab="lab.html">01 · LAB</button><button class="tab" data-lab="lab-next.html">02 · LAB NEXT</button><button class="tab" data-lab="lab-ultra.html">03 · LAB ULTRA</button></nav>
 <p class="labmeta" id="description">Creative Code Studio · Visual workspace and live preview</p>
-<section class="framebox"><iframe id="workspace" title="Logic Nest Lab workspace" src="lab.html"></iframe></section>
+<section class="framebox"><iframe id="workspace" title="Logic Nest Lab workspace" src="about:blank"></iframe></section>
 <div class="foot">LOGIC NEST LABS · LOCAL WORKSPACE SHELL · YOUR PROJECTS REMAIN IN THEIR ORIGINAL LABS</div></main>
 <script>
 const info={"lab.html":"Creative Code Studio · Visual workspace and live preview","lab-next.html":"Workbench · Focused editor and preview workflow","lab-ultra.html":"Ultra IDE · VS Code-inspired coding environment"};
 const frame=document.getElementById("workspace"),desc=document.getElementById("description"),tabs=[...document.querySelectorAll(".tab")];
-tabs.forEach(tab=>tab.addEventListener("click",()=>{tabs.forEach(t=>t.classList.toggle("active",t===tab));const file=tab.dataset.lab;if(frame.getAttribute("src")!==file)frame.src=file;desc.textContent=info[file];}));
+const assetBase=location.protocol==="file:"?"":"../../";
+function openLab(file){const next=assetBase+file;if(frame.getAttribute("src")!==next)frame.src=next;desc.textContent=info[file];}
+tabs.forEach(tab=>tab.addEventListener("click",()=>{tabs.forEach(t=>t.classList.toggle("active",t===tab));openLab(tab.dataset.lab);}));
+openLab("lab.html");
 </script></body></html>
