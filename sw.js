@@ -1,6 +1,6 @@
 const CACHE_NAME='logic-nest-shell-v2';
 const CORE=[
- './','./index.html','./learn.html','./course.html','./lesson.html','./videos.html',
+ './','./index.html','./learn.html','./course.html','./lesson.html','./videos.html','./apps.html',
  './lab-ultra.html','./manifest.json','./projects.js',
  './Gemini_Generated_Image_f72yx0f72yx0f72y.png',
  './Gemini_Generated_Image_zbt2ejzbt2ejzbt2.png',
