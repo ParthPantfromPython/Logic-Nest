@@ -1,0 +1,18 @@
+{
+  "name": "logic-nest-labs",
+  "version": "1.0.0",
+  "description": "Logic Nest Labs desktop suite",
+  "main": "main.cjs",
+  "author": "Logic Nest",
+  "license": "UNLICENSED",
+  "scripts": { "start": "electron ." },
+  "devDependencies": { "electron": "^37.2.6", "electron-builder": "^26.0.12" },
+  "build": {
+    "appId": "com.logicnest.labs",
+    "productName": "Logic Nest Labs",
+    "directories": { "output": "dist" },
+    "files": ["main.cjs", "suite/**/*", "package.json"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
+    "nsis": { "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true }
+  }
+}
