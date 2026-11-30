@@ -20,7 +20,7 @@
 <header class="titlebar"><img class="logo" src="Gemini_Generated_Image_f72yx0f72yx0f72y.png"><div class="title"><b>Logic Nest Lab</b> — Ultra IDE</div><nav class="menus"><button class="menu">File</button><button class="menu">Edit</button><button class="menu">Selection</button><button class="menu">View</button><button class="menu">Run</button><button class="menu">Terminal</button><button class="menu">Help</button></nav><div class="sp"></div><button class="win">—</button><button class="win">□</button><button class="win">×</button></header>
 <main class="main">
 <aside class="activity"><button class="active">▤</button><button>⌕</button><button>⑂</button><button>▷</button><button>▦</button><div class="bottom"><button>⚙</button></div></aside>
-<aside class="explorer"><div class="cap">EXPLORER</div><div class="explorerHead"><span>LOGIC NEST PROJECT</span><span><button class="icon" id="newFile">＋</button><button class="icon" id="refresh">↻</button></span></div><div class="tree" id="tree"></div><div class="foot"><button class="mini" id="run">▶ Run</button><button class="mini" id="build">⚡ Build / Preview</button><button class="mini" id="save">💾 Save Workspace</button></div></aside>
+<aside class="explorer"><div class="cap">EXPLORER</div><div class="explorerHead"><span>LOGIC NEST PROJECT</span><span><button class="icon" id="newFile">＋</button><button class="icon" id="refresh">↻</button></span></div><div class="tree" id="tree"></div><div class="foot"><button class="mini" id="run">▶ Run</button><button class="mini" id="build">⚡ Build / Preview</button><button class="mini" id="save">💾 Save Workspace</button><button class="mini" id="importWorkspace">↥ Import Workspace</button><button class="mini" id="exportWorkspace">↧ Export Workspace</button><input id="workspaceFile" type="file" accept="application/json,.json" hidden></div></aside>
 <section class="editorArea"><div class="tabs" id="tabs"></div><div class="wrap"><div class="monaco" id="monaco"></div><textarea id="fallbackEditor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" style="display:none;position:absolute;inset:0;width:100%;height:100%;resize:none;border:0;outline:0;background:#0f1115;color:#e7eaf0;padding:12px 55px 20px 55px;font:13px/21px Consolas,monospace;tab-size:2"></textarea><div class="actions"><button id="format">Format</button><button id="command">⌘⇧P</button></div><div class="loading" id="loading"><div><div class="spin"></div><div style="margin-top:9px;font-size:10px">Loading editor…</div></div></div></div><div class="status"><span id="stateStatus">Ready</span><span id="language">HTML</span><span>UTF-8</span><span>Spaces: 2</span><span id="cursor">Ln 1, Col 1</span><span class="right" id="runtime">Runtime: Web</span><span class="a">Logic Nest</span></div></section>
 <aside class="rightPane"><div class="previewHead"><span id="previewTitle">WEB PREVIEW</span><div class="previewTools"><button id="open">↗</button><button id="reload">↻</button></div></div><div class="frame"><iframe id="preview" sandbox="allow-scripts allow-forms allow-modals"></iframe><div class="pyout" id="pyout"><div class="outhead">PYTHON OUTPUT</div><div class="outbody" id="pybody"></div></div></div><div class="bottom"><div class="btabs"><button class="bt active" data-p="terminal">TERMINAL</button><button class="bt" data-p="problems">PROBLEMS</button><button class="bt" data-p="packages">PYTHON PACKAGES</button><div class="sp"></div><button class="bt" id="clear">Clear</button></div><div class="bbody"><div class="terminal" id="terminal"><span class="p">logic-nest</span> $ Ultra IDE ready.</div><div class="panel" id="problems"></div><div class="panel" id="packages"><div class="pkgs" id="pkgList"></div></div></div></div></aside>
 </main></div>
@@ -43,7 +43,46 @@ function ico(n){let e=ext(n),m={html:"◆",css:"◈",js:"◉",py:"🐍",json:"�
 function log(x){$("terminal").textContent+="\\n"+x;$("terminal").scrollTop=$("terminal").scrollHeight}
 function setStatus(x){$("stateStatus").textContent=x}
 function sync(){if(!editor)return;if(fallbackMode){state.files[state.active]=editor.getValue();if(fallbackModels[state.active])fallbackModels[state.active].setValue(editor.getValue());return}if(models[state.active])state.files[state.active]=models[state.active].getValue()}
-function save(){sync();localStorage.setItem(KEY,JSON.stringify(state));state.dirty=false;setStatus("Saved");toast("Workspace saved")}
+let autoSaveTimer=null;
+function save(){
+ sync();
+ try{localStorage.setItem(KEY,JSON.stringify(state));state.dirty=false;setStatus("Saved");toast("Workspace saved")}
+ catch(error){setStatus("Save failed");toast("Browser storage is full or unavailable. Export a workspace backup.")}
+}
+function scheduleAutoSave(){
+ if(autoSaveTimer)clearTimeout(autoSaveTimer);
+ autoSaveTimer=setTimeout(()=>{
+  sync();
+  try{localStorage.setItem(KEY,JSON.stringify(state));state.dirty=false;setStatus("Auto-saved")}
+  catch(error){setStatus("Auto-save failed");toast("Storage is full. Export a backup to keep your work safe.")}
+ },700);
+}
+function exportWorkspace(){
+ sync();
+ const payload={format:"LogicNestLabWorkspace",version:1,exportedAt:new Date().toISOString(),active:state.active,open:state.open,files:state.files};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="logic-nest-workspace-"+new Date().toISOString().slice(0,10)+".json";
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ toast("Workspace backup exported");
+}
+async function importWorkspace(file){
+ try{
+  const payload=JSON.parse(await file.text());
+  if(payload.format!=="LogicNestLabWorkspace"||!payload.files||typeof payload.files!=="object"||Array.isArray(payload.files))throw new Error("This is not a Logic Nest workspace backup.");
+  const entries=Object.entries(payload.files);
+  if(!entries.length||entries.length>200||entries.some(([name,value])=>!name||name.length>240||typeof value!=="string"||value.length>2_000_000))throw new Error("The workspace backup contains invalid or oversized files.");
+  if(!confirm("Import "+entries.length+" files and replace the current workspace? Export your current work first if you need it."))return;
+  sync();
+  if(!fallbackMode){Object.values(models).forEach(model=>model.dispose())}
+  models={};fallbackModels={};
+  state={files:Object.fromEntries(entries),active:entries.some(([name])=>name===payload.active)?payload.active:entries[0][0],open:Array.isArray(payload.open)?payload.open.filter(name=>entries.some(([file])=>file===name)):[] ,dirty:false};
+  if(!state.open.length)state.open=[state.active];
+  if(!state.open.includes(state.active))state.open.unshift(state.active);
+  Object.keys(state.files).forEach(makeModel);
+  renderTree();renderTabs();openFile(state.active);save();toast("Workspace imported");
+ }catch(error){toast(error.message||"Could not import workspace backup")}
+}
 function load(){try{let x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&x.files){state=x;state.open=Array.isArray(state.open)?state.open:["index.html"];state.active=state.files[state.active]!==undefined?state.active:Object.keys(state.files)[0]}}catch(e){}}
 function makeModel(n){
  if(fallbackMode){
@@ -75,7 +114,7 @@ function installPackage(){let n=prompt("Python package name (Pyodide or pure-Pyt
 let commands=[["New File","Ctrl+N",addFile],["Save Workspace","Ctrl+S",save],["Run Python","F6",runPython],["Build Web","Ctrl+Enter",web],["Format","Shift+Alt+F",format],["Diagnostics","",()=>{diagnostics();panel("problems")}],["Open Preview","",openPreview],["Rename","",renameFile],["Delete","",deleteFile],["Python Packages","",()=>panel("packages")],["Install Python Package","",installPackage]];
 function showPalette(){cmdIndex=0;renderCommands();$("palette").classList.add("show");$("paletteInput").value="";setTimeout(()=>$("paletteInput").focus(),20)}function hidePalette(){$("palette").classList.remove("show")}
 function renderCommands(){let q=$("paletteInput").value.toLowerCase(),box=$("cmds");box.innerHTML="";commands.filter(x=>x[0].toLowerCase().includes(q)).forEach((x,i)=>{let d=document.createElement("div");d.className="cmd "+(i===cmdIndex?"sel":"");d.innerHTML="<span>"+x[0]+"</span><kbd>"+x[1]+"</kbd>";d.onclick=()=>{x[2]();hidePalette()};box.appendChild(d)})}
-$("newFile").onclick=addFile;$("refresh").onclick=()=>{renderTree();renderTabs();toast("Explorer refreshed")};$("run").onclick=()=>ext(state.active)==="py"?runPython():web();$("build").onclick=()=>ext(state.active)==="py"?runPython():web();$("save").onclick=save;$("format").onclick=format;$("open").onclick=openPreview;$("reload").onclick=web;$("clear").onclick=()=>$("terminal").textContent="logic-nest $ terminal cleared";$("command").onclick=showPalette;document.querySelectorAll(".menu").forEach(x=>x.onclick=showPalette);document.querySelectorAll(".bt").forEach(x=>x.onclick=()=>panel(x.dataset.p));$("paletteInput").oninput=()=>{cmdIndex=0;renderCommands()};$("paletteInput").onkeydown=e=>{let a=[...$("cmds").children];if(e.key==="ArrowDown"){e.preventDefault();cmdIndex=Math.min(a.length-1,cmdIndex+1);renderCommands()}if(e.key==="ArrowUp"){e.preventDefault();cmdIndex=Math.max(0,cmdIndex-1);renderCommands()}if(e.key==="Enter"&&a[cmdIndex])a[cmdIndex].click();if(e.key==="Escape")hidePalette()};
+$("newFile").onclick=addFile;$("refresh").onclick=()=>{renderTree();renderTabs();toast("Explorer refreshed")};$("run").onclick=()=>ext(state.active)==="py"?runPython():web();$("build").onclick=()=>ext(state.active)==="py"?runPython():web();$("save").onclick=save;$("exportWorkspace").onclick=exportWorkspace;$("importWorkspace").onclick=()=>$("workspaceFile").click();$("workspaceFile").onchange=e=>{const file=e.target.files?.[0];if(file)void importWorkspace(file);e.target.value=""};$("format").onclick=format;$("open").onclick=openPreview;$("reload").onclick=web;$("clear").onclick=()=>$("terminal").textContent="logic-nest $ terminal cleared";$("command").onclick=showPalette;document.querySelectorAll(".menu").forEach(x=>x.onclick=showPalette);document.querySelectorAll(".bt").forEach(x=>x.onclick=()=>panel(x.dataset.p));$("paletteInput").oninput=()=>{cmdIndex=0;renderCommands()};$("paletteInput").onkeydown=e=>{let a=[...$("cmds").children];if(e.key==="ArrowDown"){e.preventDefault();cmdIndex=Math.min(a.length-1,cmdIndex+1);renderCommands()}if(e.key==="ArrowUp"){e.preventDefault();cmdIndex=Math.max(0,cmdIndex-1);renderCommands()}if(e.key==="Enter"&&a[cmdIndex])a[cmdIndex].click();if(e.key==="Escape")hidePalette()};
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==="p"){e.preventDefault();showPalette()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="n"){e.preventDefault();addFile()}if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();ext(state.active)==="py"?runPython():web()}if(e.key==="F6"){e.preventDefault();runPython()}if(e.key==="Escape")hidePalette()});
 function startFallback(){
  if(fallbackMode)return;
@@ -93,7 +132,7 @@ function startFallback(){
  };
  ta.addEventListener("input",()=>{let m=fallbackModels[state.active];if(m)m.setValue(ta.value)});
  load();Object.keys(state.files).forEach(makeModel);renderTree();renderTabs();openFile(state.active);showPackages();initPython();
- editor.onDidChangeModelContent(()=>{state.dirty=true;setStatus("Modified")});
+ editor.onDidChangeModelContent(()=>{state.dirty=true;setStatus("Modified");scheduleAutoSave()});
  editor.onDidChangeCursorPosition(e=>$("cursor").textContent="Ln "+e.position.lineNumber+", Col "+e.position.column);
  $("loading").classList.add("hide");setStatus("Fallback editor ready");toast("Editor loaded in compatibility mode")
 }
