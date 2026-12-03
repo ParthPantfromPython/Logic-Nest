@@ -1,4 +1,4 @@
-const CACHE_NAME='logic-nest-shell-v2';
+const CACHE_NAME='logic-nest-shell-v3';
 const CORE=[
  './','./index.html','./learn.html','./course.html','./lesson.html','./videos.html','./apps.html',
  './lab-ultra.html','./manifest.json','./projects.js',
