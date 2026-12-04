@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://parthpantfrompython.github.io/Logic-Nest/</loc></url>
-<url><loc>https://parthpantfrompython.github.io/Logic-Nest/index.html</loc></url>
-<url><loc>https://parthpantfrompython.github.io/Logic-Nest/learn.html</loc></url>
-<url><loc>https://parthpantfrompython.github.io/Logic-Nest/videos.html</loc></url>
-<url><loc>https://parthpantfrompython.github.io/Logic-Nest/lab-ultra.html</loc></url>
-<url><loc>https://parthpantfrompython.github.io/Logic-Nest/apps.html</loc></url>
+  <url><loc>https://parthpantfrompython.github.io/Logic-Nest/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://parthpantfrompython.github.io/Logic-Nest/learn.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://parthpantfrompython.github.io/Logic-Nest/videos.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://parthpantfrompython.github.io/Logic-Nest/lab-ultra.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://parthpantfrompython.github.io/Logic-Nest/apps.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://parthpantfrompython.github.io/Logic-Nest/application-idea.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://parthpantfrompython.github.io/Logic-Nest/labs-suite/index.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
