@@ -820,7 +820,9 @@ initAuth().catch(err=>{showAuth('signin');setAuthMessage(err.message||'Cloud aut
 
 $$('[data-app]').forEach(card=>card.addEventListener('click',()=>openApp(card.dataset.app)));
 $$('[data-open]').forEach(b=>b.addEventListener('click',()=>openApp(b.dataset.open)));
-$('#launchDesktop').onclick=()=>{openApp('remote');const w=winState.get('remote')?.el;if(w&&!w.classList.contains('maximized'))toggleMaximize(w)};
+$('#launchDesktop').onclick=()=>openApp('controlcenter');
+$('#homeOpenVm')?.addEventListener('click',()=>openApp('controlcenter'));
+$('#homeCreateVm')?.addEventListener('click',()=>{openApp('controlcenter');const state=winState.get('controlcenter');if(state)setTimeout(()=>$('#vmCreate',state.el)?.click(),0)});
 $('#startBtn').onclick=()=>{$('#startMenu').classList.toggle('show');$('#profileMenu').classList.remove('show')};$('#profileBtn').onclick=()=>{$('#profileMenu').classList.toggle('show');$('#startMenu').classList.remove('show')};
 $('#helpBtn').onclick=()=>showToast('Tip: favorite apps with the ☆ button, or use App Catalog and Session Center.');
 $('#accountBtn').onclick=()=>openApp('account');$('#aboutBtn').onclick=()=>showToast('LOGIC NEST Workspace · Local front-end prototype.');$('#activityMenuBtn').onclick=()=>openApp('activity');$('#signoutBtn').onclick=()=>signOut();$('#switchProfileBtn').onclick=()=>signOut(true);
