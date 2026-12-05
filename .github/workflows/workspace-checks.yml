@@ -1,0 +1,97 @@
+name: Validate Logic Nest Workspace
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "workspace/**"
+      - ".github/workflows/workspace-checks.yml"
+  pull_request:
+    paths:
+      - "workspace/**"
+      - ".github/workflows/workspace-checks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate workspace HTML, scripts and manifest
+        shell: python
+        run: |
+          import json
+          import subprocess
+          import tempfile
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          page = Path("workspace/index.html")
+          manifest_path = Path("workspace/manifest.webmanifest")
+          if not page.is_file():
+              raise SystemExit("workspace/index.html is missing")
+          if not manifest_path.is_file():
+              raise SystemExit("workspace/manifest.webmanifest is missing")
+
+          html = page.read_text(encoding="utf-8")
+          if "<title>Logic Nest Workspace" not in html:
+              raise SystemExit("Workspace page title is missing")
+          if 'href="./manifest.webmanifest"' not in html:
+              raise SystemExit("Workspace manifest link is missing")
+
+          class ScriptCollector(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.in_script = False
+                  self.external = False
+                  self.current = []
+                  self.scripts = []
+
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() == "script":
+                      attrs = dict(attrs)
+                      self.in_script = True
+                      self.external = "src" in attrs
+                      self.current = []
+
+              def handle_data(self, data):
+                  if self.in_script and not self.external:
+                      self.current.append(data)
+
+              def handle_endtag(self, tag):
+                  if tag.lower() == "script" and self.in_script:
+                      if not self.external:
+                          code = "".join(self.current).strip()
+                          if code:
+                              self.scripts.append(code)
+                      self.in_script = False
+                      self.external = False
+                      self.current = []
+
+          parser = ScriptCollector()
+          parser.feed(html)
+          if not parser.scripts:
+              raise SystemExit("No inline JavaScript was found to validate")
+
+          with tempfile.TemporaryDirectory() as tmp:
+              for index, code in enumerate(parser.scripts, start=1):
+                  script_file = Path(tmp) / f"inline-{index}.js"
+                  script_file.write_text(code, encoding="utf-8")
+                  subprocess.run(["node", "--check", str(script_file)], check=True)
+
+          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+          for key in ("name", "short_name", "start_url", "scope", "display"):
+              if not manifest.get(key):
+                  raise SystemExit(f"Manifest field {key!r} is missing")
+
+          print(f"Validated {len(parser.scripts)} inline script(s) and the workspace manifest.")
