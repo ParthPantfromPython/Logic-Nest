@@ -5,10 +5,12 @@ on:
     branches: [main]
     paths:
       - "workspace/**"
+      - "supabase/migrations/**"
       - ".github/workflows/workspace-checks.yml"
   pull_request:
     paths:
       - "workspace/**"
+      - "supabase/migrations/**"
       - ".github/workflows/workspace-checks.yml"
   workflow_dispatch:
 
