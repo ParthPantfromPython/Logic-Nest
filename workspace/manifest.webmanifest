@@ -1,0 +1,28 @@
+{
+  "name": "Logic Nest Workspace",
+  "short_name": "LN Workspace",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#071326",
+  "theme_color": "#071326",
+  "description": "A Windows-inspired virtual desktop, application launcher and local workspace demo from Logic Nest.",
+  "categories": ["productivity", "utilities", "education"],
+  "lang": "en",
+  "icons": [
+    {
+      "src": "../Gemini_Generated_Image_f72yx0f72yx0f72y.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "../Gemini_Generated_Image_f72yx0f72yx0f72y.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
