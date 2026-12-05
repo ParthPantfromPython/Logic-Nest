@@ -94,4 +94,38 @@ jobs:
               if not manifest.get(key):
                   raise SystemExit(f"Manifest field {key!r} is missing")
 
-          print(f"Validated {len(parser.scripts)} inline script(s) and the workspace manifest.")
+          required_features = (
+              "signInWithPassword",
+              "auth.signUp",
+              "workspace_profiles",
+              "workspace_favorites",
+              "workspace_activity",
+              "workspace-files",
+              "createSignedUrl",
+              "workspace_admin_set_profile",
+          )
+          missing = [feature for feature in required_features if feature not in html]
+          if missing:
+              raise SystemExit("Cloud integration is missing: " + ", ".join(missing))
+
+          migration_files = [
+              Path("supabase/migrations/20261205113234_create_logic_nest_workspace_cloud.sql"),
+              Path("supabase/migrations/20261205113353_harden_workspace_rpc_and_activity_policies.sql"),
+              Path("supabase/migrations/20261205113920_ensure_new_workspace_users_are_regular_users.sql"),
+          ]
+          for migration_file in migration_files:
+              if not migration_file.is_file():
+                  raise SystemExit(f"Missing tracked database migration: {migration_file}")
+              sql = migration_file.read_text(encoding="utf-8").lower()
+              if "create table" not in sql and "create or replace function" not in sql:
+                  raise SystemExit(f"Migration looks empty: {migration_file}")
+          initial_migration = migration_files[0].read_text(encoding="utf-8").lower()
+          if "pantparth021@gmail.com" in initial_migration:
+              raise SystemExit("Do not commit a personal email address in the workspace migrations.")
+          if "enable row level security" not in initial_migration:
+              raise SystemExit("Workspace RLS setup is missing from the initial migration.")
+
+          if "sb_secret_" in html or "service_role" in html:
+              raise SystemExit("A server-only Supabase key/role must never be shipped to the browser.")
+
+          print(f"Validated {len(parser.scripts)} inline script(s), the PWA manifest, cloud features and SQL migrations.")
