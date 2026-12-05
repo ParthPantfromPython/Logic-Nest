@@ -7,7 +7,7 @@
 <meta name="description" content="Logic Nest Workspace is a Windows-inspired virtual desktop and application launcher demo.">
 <link rel="icon" href="../Gemini_Generated_Image_f72yx0f72yx0f72yh.ico">
 <link rel="manifest" href="./manifest.webmanifest">
-<title>Logic Nest Workspace 5.1 — Virtual Desktop</title>
+<title>Logic Nest Workspace 6.0 — Cloud Edition</title>
 <style>
 :root{
   --bg:#071326;--panel:rgba(13,29,52,.86);--panel2:rgba(17,38,66,.92);--line:rgba(177,205,239,.15);
@@ -86,10 +86,10 @@ button,input{font:inherit}button{color:inherit;cursor:pointer}
     <section class="auth-brand">
       <div class="auth-logo"><div class="auth-logo-mark">LN</div><div><strong>LOGIC NEST</strong><small>VIRTUAL WORKSPACE</small></div></div>
       <div class="auth-brand-copy"><div class="eyebrow">YOUR PERSONAL APP HUB</div><h1>One workspace.<br>Many possibilities.</h1><p>Sign in to open your Logic Nest application library and Windows-style desktop.</p></div>
-      <div class="auth-feature"><b>PRIVATE TO THIS BROWSER</b><br>Profiles are saved locally on this device for this prototype.</div>
+      <div class="auth-feature"><b>CLOUD-VERIFIED ACCOUNTS</b><br>Sign in securely and access your Logic Nest profile across devices.</div>
     </section>
     <section class="auth-panel">
-      <h2 id="authTitle">Create your profile</h2><p class="auth-subtitle" id="authSubtitle">Set up a local Logic Nest profile to get started.</p>
+      <h2 id="authTitle">Create your profile</h2><p class="auth-subtitle" id="authSubtitle">Create a cloud-connected Logic Nest account.</p>
       <div class="auth-tabs"><button type="button" id="showSignIn">Sign in</button><button type="button" id="showSignUp" class="active">Create profile</button></div>
       <form id="signInForm" class="auth-form auth-hidden">
         <div class="auth-field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" placeholder="you@example.com" required></div>
@@ -101,11 +101,11 @@ button,input{font:inherit}button{color:inherit;cursor:pointer}
         <div class="auth-field"><label for="newEmail">Email address</label><input id="newEmail" type="email" autocomplete="email" placeholder="you@example.com" required></div>
         <div class="auth-field"><label for="newPassword">Create password</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required></div>
         <div class="auth-field"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Re-enter password" required></div>
-        <button class="auth-submit" type="submit">Create local profile</button>
+        <button class="auth-submit" type="submit">Create cloud account</button>
       </form>
       <div id="authMessage" class="auth-message" aria-live="polite">Demo only: do not use a password you use for another service.</div>
       <button type="button" class="auth-guest" id="continueGuest">Explore as a guest</button>
-      <div class="auth-foot">This is a front-end prototype. Profile details and password verifiers stay in this browser only; there is no server authentication, account recovery, or cross-device sync.</div>
+      <div class="auth-foot">Logic Nest uses Supabase Auth for sign-in and stores your profile, app permissions, favorites and activity in the cloud. Use a unique password and never share your credentials.</div>
     </section>
   </div>
 </div>
@@ -189,28 +189,83 @@ const defs={
  python:{title:'Python — Interactive Console',icon:'🐍',width:760,height:500,html:`<div class="py-ui"><div class="py-header">🐍 &nbsp; Python Interactive Console <span style="float:right;opacity:.7">Demo kernel</span></div><div class="py-output" id="pyOutput"><div class="muted">Python 3.x · Simulated console (no code is executed on a server)</div><br> &gt;&gt;&gt; print("Hello from LOGIC NEST!")<br>Hello from LOGIC NEST!<br><br> &gt;&gt;&gt; <span class="muted">Type a simple print(...) or arithmetic expression below.</span></div><input class="py-input" id="pyInput" placeholder=">>> Enter a demo command and press Enter"></div>`},
  blender:{title:'Blender — 3D Workspace',icon:'🔶',width:820,height:560,html:`<div style="height:100%;display:flex;flex-direction:column;background:#202a36;color:#e5edf7"><div style="height:35px;padding:10px 14px;background:#2b3847;font-size:11px">Blender　 File　 Edit　 Render　 Window　 Help</div><div style="flex:1;display:grid;grid-template-columns:1fr 180px;min-height:0"><div style="display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#41566a,#1b2634 70%);position:relative"><div style="font-size:74px;filter:drop-shadow(0 15px 15px #101821)">◇</div><div style="position:absolute;bottom:18px;color:#9aadc2;font-size:10px">3D viewport preview</div></div><div style="padding:15px;background:#263544;font-size:11px;color:#c4d2e1">OUTLINER<br><br>Scene Collection<br>　▾ Collection<br>　　◇ Camera<br>　　▣ Cube<br>　　☼ Light<br><br><hr style="border-color:#425467"><br>Properties<br><p style="color:#94a9c0">Demo scene loaded</p></div></div><div style="height:28px;background:#182431;padding:7px 13px;font-size:10px;color:#94aac0">Object Mode　　Collection | Cube</div></div>`},
  node:{title:'Node.js — Terminal',icon:'⬡',width:740,height:480,html:`<div style="height:100%;background:#101a28;color:#d2e4f4;padding:18px;font:12px/1.8 Consolas,monospace"><div style="color:#93aac5">LOGIC NEST Workspace · Node.js demo terminal</div><br><span style="color:#65c990">guest@logicnest</span>:~$ node --version<br>v22.x (demo)<br><span style="color:#65c990">guest@logicnest</span>:~$ node<br>Welcome to Node.js<br>&gt; console.log('Hello from Node.js!')<br><span style="color:#9ce0bc">Hello from Node.js!</span><br>&gt; <span style="color:#8ca5c1">This is a visual demo; commands are not executed.</span></div>`},
- remote:{title:'Windows 11 — LOGIC NEST Desktop',icon:'▣',width:1000,height:650,html:`<div class="remote" id="remoteDesktop"><div class="remote-label">LOGIC NEST CLOUD PC · LOCAL DEMO</div><div class="remote-icons"><button class="remote-icon" data-remote-open="explorer"><b>🗑️</b>Recycle Bin</button><button class="remote-icon" data-remote-open="explorer"><b>📁</b>Documents</button><button class="remote-icon" data-remote-open="browser"><b>🌐</b>Browser</button><button class="remote-icon" data-remote-open="explorer"><b>🖥️</b>This PC</button><button class="remote-icon" data-remote-open="code"><b>⌘</b>Code Editor</button><button class="remote-icon" data-remote-open="settings"><b>⚙️</b>Settings</button></div><div class="remote-shell-tip">Double-click is not required — select an icon to open its demo app</div><div class="remote-start-menu" id="remoteStartMenu"><h3>Start</h3><input id="remoteStartSearch" placeholder="Search apps and settings…"><div class="remote-start-apps"><button data-remote-open="browser"><b>🌐</b>Browser</button><button data-remote-open="explorer"><b>📁</b>File Explorer</button><button data-remote-open="python"><b>🐍</b>Python</button><button data-remote-open="code"><b>⌘</b>Code Editor</button><button data-remote-open="blender"><b>🔶</b>Blender</button><button data-remote-open="settings"><b>⚙️</b>Settings</button></div></div><div class="remote-quick" id="remoteQuick"><div class="remote-quick-grid"><button data-quick-toggle>◉ &nbsp; Wi-Fi · On</button><button data-quick-toggle>✈ &nbsp; Airplane · Off</button><button data-quick-toggle>🔊 &nbsp; Sound · On</button><button data-quick-toggle>☾ &nbsp; Night light · Off</button></div><p>Quick settings are visual controls in this local demo.</p></div><div class="remote-taskbar"><button class="remote-start" data-remote-start title="Start">⊞</button><button class="remote-task-search" data-remote-focus-search>⌕ &nbsp; Search</button><div class="remote-task-pins"><button data-remote-open="explorer" title="File Explorer">📁</button><button data-remote-open="browser" title="Browser">🌐</button><button data-remote-open="code" title="Code Editor">⌘</button></div><div class="remote-tray"><button data-remote-quick title="Quick settings">◉　🔊</button><button class="remote-clock" id="remoteClock" data-remote-quick>--:--<small>--/--/----</small></button></div></div></div>`},
- account:{title:'Account & Profiles',icon:'👤',width:760,height:600,html:`<div class="account-ui"><h2>Account & profiles</h2><p>Manage the local profile used by this Logic Nest browser prototype.</p><div class="account-card"><h3>Profile information</h3><div class="account-row"><div class="account-field"><label for="accountName">Display name</label><input id="accountName" maxlength="40"></div><div class="account-field"><label for="accountEmail">Email address</label><input id="accountEmail" type="email" disabled></div></div><div class="account-field"><label for="accountAvatar">Profile picture</label><select id="accountAvatar"><option>🧠</option><option>🌟</option><option>🚀</option><option>🎨</option><option>🐱</option><option>🦊</option><option>🐼</option><option>🐸</option><option>🐧</option><option>🦉</option><option>🌈</option><option>⚡</option></select></div><div class="account-actions"><button class="primary-action" id="saveAccountProfile">Save profile</button><button id="openSwitchProfile">Switch profile</button></div></div><div class="account-card"><h3>Change password</h3><div class="account-row"><div class="account-field"><label for="currentPassword">Current password</label><input id="currentPassword" type="password" autocomplete="current-password"></div><div class="account-field"><label for="updatedPassword">New password</label><input id="updatedPassword" type="password" autocomplete="new-password" minlength="8"></div></div><div class="account-actions"><button class="primary-action" id="changeAccountPassword">Update password</button></div><p class="account-note">Password changes are local to this browser demo. Do not reuse an important password here.</p></div><div class="account-card"><h3>Local profile</h3><p id="accountLocalStatus">Your profile is saved in this browser.</p><div class="account-actions"><button class="danger-action" id="deleteLocalProfile">Delete this local profile</button></div><p class="account-note">Deleting removes this profile and its local password verifier from this browser only. It does not delete files or accounts on any external service.</p></div></div>`},
+ remote:{title:'Windows 11 — LOGIC NEST Desktop',icon:'▣',width:1000,height:650,html:`<div class="remote" id="remoteDesktop"><div class="remote-label">LOGIC NEST CLOUD PC · CLOUD WORKSPACE</div><div class="remote-icons"><button class="remote-icon" data-remote-open="explorer"><b>🗑️</b>Recycle Bin</button><button class="remote-icon" data-remote-open="explorer"><b>📁</b>Documents</button><button class="remote-icon" data-remote-open="browser"><b>🌐</b>Browser</button><button class="remote-icon" data-remote-open="explorer"><b>🖥️</b>This PC</button><button class="remote-icon" data-remote-open="code"><b>⌘</b>Code Editor</button><button class="remote-icon" data-remote-open="settings"><b>⚙️</b>Settings</button></div><div class="remote-shell-tip">Double-click is not required — select an icon to open its demo app</div><div class="remote-start-menu" id="remoteStartMenu"><h3>Start</h3><input id="remoteStartSearch" placeholder="Search apps and settings…"><div class="remote-start-apps"><button data-remote-open="browser"><b>🌐</b>Browser</button><button data-remote-open="explorer"><b>📁</b>File Explorer</button><button data-remote-open="python"><b>🐍</b>Python</button><button data-remote-open="code"><b>⌘</b>Code Editor</button><button data-remote-open="blender"><b>🔶</b>Blender</button><button data-remote-open="settings"><b>⚙️</b>Settings</button></div></div><div class="remote-quick" id="remoteQuick"><div class="remote-quick-grid"><button data-quick-toggle>◉ &nbsp; Wi-Fi · On</button><button data-quick-toggle>✈ &nbsp; Airplane · Off</button><button data-quick-toggle>🔊 &nbsp; Sound · On</button><button data-quick-toggle>☾ &nbsp; Night light · Off</button></div><p>Quick settings are visual controls in this local demo.</p></div><div class="remote-taskbar"><button class="remote-start" data-remote-start title="Start">⊞</button><button class="remote-task-search" data-remote-focus-search>⌕ &nbsp; Search</button><div class="remote-task-pins"><button data-remote-open="explorer" title="File Explorer">📁</button><button data-remote-open="browser" title="Browser">🌐</button><button data-remote-open="code" title="Code Editor">⌘</button></div><div class="remote-tray"><button data-remote-quick title="Quick settings">◉　🔊</button><button class="remote-clock" id="remoteClock" data-remote-quick>--:--<small>--/--/----</small></button></div></div></div>`},
+ account:{title:'Account & Profiles',icon:'👤',width:760,height:600,html:`<div class="account-ui"><h2>Account & profiles</h2><p>Manage the local profile used by this Logic Nest browser prototype.</p><div class="account-card"><h3>Profile information</h3><div class="account-row"><div class="account-field"><label for="accountName">Display name</label><input id="accountName" maxlength="40"></div><div class="account-field"><label for="accountEmail">Email address</label><input id="accountEmail" type="email" disabled></div></div><div class="account-field"><label for="accountAvatar">Profile picture</label><select id="accountAvatar"><option>🧠</option><option>🌟</option><option>🚀</option><option>🎨</option><option>🐱</option><option>🦊</option><option>🐼</option><option>🐸</option><option>🐧</option><option>🦉</option><option>🌈</option><option>⚡</option></select></div><div class="account-actions"><button class="primary-action" id="saveAccountProfile">Save profile</button><button id="openSwitchProfile">Switch profile</button></div></div><div class="account-card"><h3>Change password</h3><div class="account-row"><div class="account-field"><label for="currentPassword">Current password</label><input id="currentPassword" type="password" autocomplete="current-password"></div><div class="account-field"><label for="updatedPassword">New password</label><input id="updatedPassword" type="password" autocomplete="new-password" minlength="8"></div></div><div class="account-actions"><button class="primary-action" id="changeAccountPassword">Update password</button></div><p class="account-note">Your password is managed by Supabase Auth. Choose a unique password that you do not use elsewhere.</p></div><div class="account-card"><h3>Cloud account</h3><p id="accountLocalStatus">Your profile is synchronized with Logic Nest cloud services.</p><div class="account-actions"><button class="danger-action" id="deleteLocalProfile">Account deletion information</button></div><p class="account-note">For account deletion, contact the Logic Nest administrator. Account deletion also removes that account’s workspace profile and cloud files.</p></div></div>`},
  settings:{title:'Settings',icon:'⚙️',width:760,height:520,html:`<div class="settings-ui"><nav class="settings-nav"><strong>⚙ Settings</strong><button class="active" data-setting-tab="system">System</button><button data-setting-tab="personalization">Personalization</button><button data-setting-tab="about">About</button></nav><main class="settings-content" id="settingsContent"><h2>System</h2><p>Manage your LOGIC NEST demo workspace settings.</p><div class="setting-card"><strong>Display</strong><small>Screen size and window layout are controlled by your browser window.</small></div><div class="setting-card"><strong>Notifications</strong><small>Demo notifications and status messages</small><label><input class="settings-toggle" type="checkbox" checked> Enable workspace notifications</label></div></main></div>`},
- admin:{title:'Logic Nest — Admin Dashboard',icon:'▣',width:1040,height:700,html:`<div class="admin-ui"><header class="admin-header"><div><div class="admin-eyebrow">LOGIC NEST CONTROL CENTER</div><h2>Administrator dashboard</h2><p>Manage local profiles, app permissions and workspace appearance.</p></div><span class="admin-local-tag">LOCAL DEMO</span></header><nav class="admin-tabs"><button class="active" data-admin-tab="overview">Overview</button><button data-admin-tab="users">Users</button><button data-admin-tab="permissions">App permissions</button><button data-admin-tab="workspace">Workspace</button></nav><section class="admin-panel" data-admin-panel="overview" id="adminOverview"></section><section class="admin-panel admin-hidden" data-admin-panel="users" id="adminUsers"></section><section class="admin-panel admin-hidden" data-admin-panel="permissions" id="adminPermissions"></section><section class="admin-panel admin-hidden" data-admin-panel="workspace" id="adminWorkspace"></section><footer class="admin-footnote">This dashboard manages profiles saved in this browser only. It is not a secure server-side administrator console.</footer></div>`},
+ admin:{title:'Logic Nest — Admin Dashboard',icon:'▣',width:1040,height:700,html:`<div class="admin-ui"><header class="admin-header"><div><div class="admin-eyebrow">LOGIC NEST CONTROL CENTER</div><h2>Administrator dashboard</h2><p>Manage cloud accounts, app permissions and workspace preferences.</p></div><span class="admin-local-tag">CLOUD ADMIN</span></header><nav class="admin-tabs"><button class="active" data-admin-tab="overview">Overview</button><button data-admin-tab="users">Users</button><button data-admin-tab="permissions">App permissions</button><button data-admin-tab="workspace">Workspace</button></nav><section class="admin-panel" data-admin-panel="overview" id="adminOverview"></section><section class="admin-panel admin-hidden" data-admin-panel="users" id="adminUsers"></section><section class="admin-panel admin-hidden" data-admin-panel="permissions" id="adminPermissions"></section><section class="admin-panel admin-hidden" data-admin-panel="workspace" id="adminWorkspace"></section><footer class="admin-footnote">Administrator actions are checked by Supabase and protected by database policies. Workspace app windows remain front-end simulations.</footer></div>`},
  store:{title:'Logic Nest — App Catalog',icon:'🛍️',width:920,height:650,html:`<div class="store-ui"><header class="store-header"><div><div class="store-eyebrow">LOGIC NEST APPLICATIONS</div><h2>App catalog</h2><p>Discover and launch the tools available in this workspace.</p></div><div class="store-total" id="storeTotal">10 apps</div></header><div class="store-toolbar"><input id="storeSearch" type="search" placeholder="Search apps by name or description…"><div class="store-filters"><button class="active" data-store-filter="all">All</button><button data-store-filter="productivity">Productivity</button><button data-store-filter="development">Development</button><button data-store-filter="creative">Creative</button><button data-store-filter="favorites">Favorites</button></div></div><div class="store-grid" id="storeGrid"></div><div class="store-footnote">Favorites and recent activity are saved locally for the current profile. Apps shown here are front-end demos, not downloaded software.</div></div>`},
- activity:{title:'Logic Nest — Session Center',icon:'🕘',width:900,height:650,html:`<div class="session-ui"><header class="session-header"><div><div class="store-eyebrow">WORKSPACE MONITOR</div><h2>Session center</h2><p>See what is open now and review recent application launches.</p></div><button class="session-refresh" id="activityRefresh">↻ Refresh</button></header><div class="session-stats" id="sessionStats"></div><section class="session-section"><div class="session-section-head"><h3>Open windows</h3><span id="openWindowCount">0 open</span></div><div id="openWindowsList" class="session-list"></div></section><section class="session-section"><div class="session-section-head"><h3>Recent activity</h3><button id="clearActivity" class="session-clear">Clear history</button></div><div id="activityHistoryList" class="session-list"></div></section><div class="session-footnote">Activity history is a local convenience feature stored in this browser. It is not an audit log or remote session monitoring service.</div></div>`}
+ activity:{title:'Logic Nest — Session Center',icon:'🕘',width:900,height:650,html:`<div class="session-ui"><header class="session-header"><div><div class="store-eyebrow">WORKSPACE MONITOR</div><h2>Session center</h2><p>See what is open now and review recent application launches.</p></div><button class="session-refresh" id="activityRefresh">↻ Refresh</button></header><div class="session-stats" id="sessionStats"></div><section class="session-section"><div class="session-section-head"><h3>Open windows</h3><span id="openWindowCount">0 open</span></div><div id="openWindowsList" class="session-list"></div></section><section class="session-section"><div class="session-section-head"><h3>Recent activity</h3><button id="clearActivity" class="session-clear">Clear history</button></div><div id="activityHistoryList" class="session-list"></div></section><div class="session-footnote">Recent application activity is saved to your Logic Nest account and follows your profile across devices. It is not a security audit log.</div></div>`}
 };
 
-const PROFILE_DATA_PREFIX='logicNest.profileData.v1.';
-function profileDataKey(kind){return PROFILE_DATA_PREFIX+(activeProfile?.id||'guest')+'.'+kind}
-function readProfileData(kind,fallback=[]){try{const v=JSON.parse(localStorage.getItem(profileDataKey(kind))||'null');return v??fallback}catch{return fallback}}
-function writeProfileData(kind,value){try{localStorage.setItem(profileDataKey(kind),JSON.stringify(value));return true}catch{showToast('Browser storage is full or unavailable');return false}}
-function getFavorites(){const v=readProfileData('favorites',[]);return Array.isArray(v)?v:[]}
-function toggleFavorite(id){let fav=getFavorites();fav=fav.includes(id)?fav.filter(x=>x!==id):[...fav,id];writeProfileData('favorites',fav);applyFavoriteUI();renderRecentPreview();if(winState.has('store'))renderAppStore(winState.get('store').el);if($('.side-link.active')?.dataset.filter==='favorites')filterApps($('#globalSearch').value,'favorites');showToast(fav.includes(id)?'Added to favorites':'Removed from favorites')}
-function applyFavoriteUI(){const fav=getFavorites();$$('.app-card[data-app]').forEach(card=>{let b=$('.favorite-toggle',card);if(!b){b=document.createElement('span');b.className='favorite-toggle';b.setAttribute('role','button');b.setAttribute('tabindex','0');b.title='Add to favorites';b.setAttribute('aria-label','Add to favorites');b.innerHTML='☆';card.appendChild(b);b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggleFavorite(card.dataset.app)});b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();toggleFavorite(card.dataset.app)}})}const on=fav.includes(card.dataset.app);b.classList.toggle('is-favorite',on);b.textContent=on?'★':'☆';b.title=on?'Remove from favorites':'Add to favorites';b.setAttribute('aria-label',b.title)})}
-function getRecentActivity(){const v=readProfileData('activity',[]);return Array.isArray(v)?v:[]}
-function recordAppActivity(id){const d=defs[id];if(!d)return;const log=getRecentActivity();log.unshift({id,title:d.title,icon:d.icon,at:new Date().toISOString()});writeProfileData('activity',log.slice(0,50));renderRecentPreview();refreshActivityCenter();const selectedFilter=$('.side-link.active')?.dataset.filter;if(selectedFilter==='recent'||selectedFilter==='favorites')filterApps($('#globalSearch').value,selectedFilter)}
+
+let cloudFavorites = [];
+let cloudActivity = [];
+let guestFavorites = [];
+
+function getFavorites(){return activeProfile?.isGuest?[...guestFavorites]:[...cloudFavorites]}
+async function toggleFavorite(id){
+  if(!activeProfile){showToast('Sign in to save favorites');return}
+  const isOn=getFavorites().includes(id);
+  if(activeProfile.isGuest){
+    guestFavorites=isOn?guestFavorites.filter(x=>x!==id):[...guestFavorites,id];
+  }else{
+    const query=isOn
+      ? supabaseClient.from('workspace_favorites').delete().eq('user_id',activeProfile.id).eq('app_id',id)
+      : supabaseClient.from('workspace_favorites').insert({user_id:activeProfile.id,app_id:id});
+    const {error}=await query;
+    if(error){showToast(error.message||'Could not sync favorite');return}
+    cloudFavorites=isOn?cloudFavorites.filter(x=>x!==id):[...cloudFavorites,id];
+    logWorkspaceActivity(isOn?'favorite_removed':'favorite_added',id,{});
+  }
+  applyFavoriteUI();renderRecentPreview();
+  if(winState.has('store'))renderAppStore(winState.get('store').el);
+  if($('.side-link.active')?.dataset.filter==='favorites')filterApps($('#globalSearch').value,'favorites');
+  showToast(isOn?'Removed from favorites':'Added to favorites');
+}
+function applyFavoriteUI(){
+  const fav=getFavorites();
+  $$('.app-card[data-app]').forEach(card=>{
+    let b=$('.favorite-toggle',card);
+    if(!b){
+      b=document.createElement('span');b.className='favorite-toggle';
+      b.setAttribute('role','button');b.setAttribute('tabindex','0');
+      b.title='Add to favorites';b.setAttribute('aria-label','Add to favorites');
+      b.innerHTML='☆';card.appendChild(b);
+      b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggleFavorite(card.dataset.app)});
+      b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();toggleFavorite(card.dataset.app)}});
+    }
+    const on=fav.includes(card.dataset.app);
+    b.classList.toggle('is-favorite',on);b.textContent=on?'★':'☆';
+    b.title=on?'Remove from favorites':'Add to favorites';b.setAttribute('aria-label',b.title);
+  });
+}
+function getRecentActivity(){return Array.isArray(cloudActivity)?cloudActivity:[]}
+async function logWorkspaceActivity(action,appId,details={}){
+  if(!activeProfile||activeProfile.isGuest||!supabaseClient)return;
+  const {error}=await supabaseClient.from('workspace_activity').insert({
+    user_id:activeProfile.id,action,app_id:appId||null,details
+  });
+  if(error)console.warn('Workspace activity sync:',error.message);
+}
+async function recordAppActivity(id){
+  const d=defs[id];if(!d||!activeProfile)return;
+  const item={id,title:d.title,icon:d.icon,at:new Date().toISOString()};
+  if(activeProfile.isGuest){cloudActivity=[item,...cloudActivity].slice(0,50)}
+  else{
+    const {data,error}=await supabaseClient.from('workspace_activity')
+      .insert({user_id:activeProfile.id,action:'app_opened',app_id:id,details:{title:d.title,icon:d.icon}})
+      .select('id,app_id,details,created_at').single();
+    if(error){showToast('Could not sync app activity');return}
+    cloudActivity=[{id:data.app_id,title:data.details?.title||d.title,icon:data.details?.icon||d.icon,at:data.created_at,recordId:data.id},...cloudActivity].slice(0,100);
+  }
+  renderRecentPreview();refreshActivityCenter();
+  const selectedFilter=$('.side-link.active')?.dataset.filter;
+  if(selectedFilter==='recent'||selectedFilter==='favorites')filterApps($('#globalSearch').value,selectedFilter);
+}
 function formatActivityTime(value){const d=new Date(value);if(Number.isNaN(d.getTime()))return 'Earlier';return d.toLocaleString([],{day:'2-digit',month:'short',hour:'numeric',minute:'2-digit'})}
-function renderRecentPreview(){const root=$('#recentActivityPreview');if(!root)return;const log=getRecentActivity().slice(0,3);root.innerHTML=log.length?log.map(item=>`<div class="activity-preview-row"><span class="activity-preview-icon">${escapeHtml(item.icon||'◉')}</span><span class="activity-preview-name"><b>${escapeHtml(item.title||item.id)}</b><small>${formatActivityTime(item.at)}</small></span><button class="activity-preview-open" data-reopen-app="${escapeHtml(item.id)}">Open ↗</button></div>`).join(''):'<div class="activity-empty">Your app activity will appear here after you launch an application.</div>';$$('[data-reopen-app]',root).forEach(b=>b.onclick=()=>openApp(b.dataset.reopenApp))}
 function setupAppStore(win){renderAppStore(win);const search=$('#storeSearch',win);search.addEventListener('input',()=>renderAppStore(win));$$('[data-store-filter]',win).forEach(b=>b.onclick=()=>{$$('[data-store-filter]',win).forEach(x=>x.classList.toggle('active',x===b));renderAppStore(win)});}
 function renderAppStore(win){const root=$('#storeGrid',win);if(!root)return;const catalog=[['browser','Web Browser','Tabbed browsing with quick links and an address bar','🌐','productivity'],['explorer','File Explorer','Browse demo folders and create local session folders','📁','productivity'],['remote','Windows Desktop','A Windows-style desktop simulation','▣','productivity'],['settings','Settings','Personalize the workspace and adjust preferences','⚙️','productivity'],['python','Python','Try simple expressions in a simulated console','🐍','development'],['code','Code Editor','Explore a sample coding workspace','⌘','development'],['node','Node.js','View a simulated JavaScript terminal','⬡','development'],['blender','Blender','Explore a stylized 3D workspace preview','🔶','creative'],['store','App Catalog','Browse, search and favorite workspace apps','🛍️','productivity'],['activity','Session Center','Review open windows and recent launches','🕘','productivity']];const q=($('#storeSearch',win)?.value||'').trim().toLowerCase(),filter=$('[data-store-filter].active',win)?.dataset.storeFilter||'all',favorites=getFavorites();const visible=catalog.filter(a=>(filter==='all'||filter===a[4]||(filter==='favorites'&&favorites.includes(a[0])))&&(!q||(a[1]+' '+a[2]).toLowerCase().includes(q)));$('#storeTotal',win).textContent=visible.length+' app'+(visible.length===1?'':'s');root.innerHTML=visible.length?visible.map(a=>{const allowed=activeProfile?.isGuest||activeProfile?.role==='admin'||!Array.isArray(activeProfile?.appAccess)||activeProfile.appAccess.includes(a[0]),fav=favorites.includes(a[0]);return `<article class="store-card"><button class="store-favorite ${fav?'is-favorite':''}" data-store-fav="${a[0]}" title="${fav?'Remove from':'Add to'} favorites">${fav?'★':'☆'}</button><div class="store-app-icon">${a[3]}</div><div class="store-app-type">${a[4]}</div><h3>${a[1]}</h3><p>${a[2]}</p><button class="store-launch" data-store-launch="${a[0]}" ${allowed?'':'disabled'}>${allowed?'Launch app':'Access restricted'}</button></article>`}).join(''):'<div class="store-empty">No apps match this search. Try another name or category.</div>';$$('[data-store-launch]',root).forEach(b=>b.onclick=()=>openApp(b.dataset.storeLaunch));$$('[data-store-fav]',root).forEach(b=>b.onclick=()=>toggleFavorite(b.dataset.storeFav));}
-function setupActivity(win){$('#activityRefresh',win).onclick=()=>renderActivityCenter(win);$('#clearActivity',win).onclick=()=>{if(!getRecentActivity().length){showToast('There is no activity history to clear');return}if(!confirm('Clear recent activity for this local profile?'))return;writeProfileData('activity',[]);renderActivityCenter(win);renderRecentPreview();showToast('Recent activity cleared')};renderActivityCenter(win)}
+function setupActivity(win){$('#activityRefresh',win).onclick=()=>renderActivityCenter(win);$('#clearActivity',win).onclick=async()=>{if(!getRecentActivity().length){showToast('There is no activity history to clear');return}if(!confirm('Clear recent activity from your Logic Nest cloud profile?'))return;if(activeProfile?.isGuest){cloudActivity=[]}else{const {error}=await supabaseClient.from('workspace_activity').delete().eq('user_id',activeProfile.id);if(error){showToast(error.message||'Could not clear cloud activity');return}cloudActivity=[]}renderActivityCenter(win);renderRecentPreview();showToast('Recent activity cleared')};renderActivityCenter(win)}
 function renderActivityCenter(win){const stats=$('#sessionStats',win);if(!stats)return;const opened=[...winState.entries()].filter(([id,s])=>id!=='activity'&&s.el?.isConnected);const log=getRecentActivity();stats.innerHTML=`<article><span>Open windows</span><b>${opened.length}</b><small>In this workspace</small></article><article><span>Recent launches</span><b>${log.length}</b><small>Saved activity entries</small></article><article><span>Favorites</span><b>${getFavorites().length}</b><small>For this profile</small></article>`;$('#openWindowCount',win).textContent=opened.length+' open';const openRoot=$('#openWindowsList',win);openRoot.innerHTML=opened.length?opened.map(([id,s])=>`<div class="session-row"><span class="session-app-icon">${escapeHtml(s.icon)}</span><span class="session-app-info"><b>${escapeHtml(s.title)}</b><small>Open now</small></span><button data-focus-window="${escapeHtml(id)}">Switch to</button><button class="session-close-window" data-close-window="${escapeHtml(id)}">Close</button></div>`).join(''):'<div class="session-empty">No app windows are currently open.</div>';const historyRoot=$('#activityHistoryList',win);historyRoot.innerHTML=log.length?log.slice(0,30).map(item=>`<div class="session-row"><span class="session-app-icon">${escapeHtml(item.icon||'◉')}</span><span class="session-app-info"><b>${escapeHtml(item.title||item.id)}</b><small>${formatActivityTime(item.at)}</small></span><button data-activity-open="${escapeHtml(item.id)}">Open again</button></div>`).join(''):'<div class="session-empty">No recent application launches yet. Open an app to start your history.</div>';$$('[data-focus-window]',win).forEach(b=>b.onclick=()=>{const state=winState.get(b.dataset.focusWindow);if(state){state.el.classList.remove('minimized');focusWin(state.el)}});$$('[data-close-window]',win).forEach(b=>b.onclick=()=>{const state=winState.get(b.dataset.closeWindow);if(state){state.el.remove();winState.delete(b.dataset.closeWindow);updateTaskbar();renderActivityCenter(win)}});$$('[data-activity-open]',win).forEach(b=>b.onclick=()=>openApp(b.dataset.activityOpen));}
 function refreshActivityCenter(){const state=winState.get('activity');if(state?.el?.isConnected)renderActivityCenter(state.el)}
 
@@ -255,68 +310,443 @@ function setupRemote(win){const root=$('#remoteDesktop',win),menu=$('#remoteStar
  function clock(){const d=new Date();$('#remoteClock',root).innerHTML=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+`<small>${d.toLocaleDateString([],{day:'2-digit',month:'2-digit',year:'numeric'})}</small>`}clock();const timer=setInterval(()=>{if(!win.isConnected){clearInterval(timer);return}clock()},30000);
  root.addEventListener('click',e=>{if(!e.target.closest('#remoteStartMenu,[data-remote-start],#remoteQuick,[data-remote-quick]')){menu.classList.remove('show');quick.classList.remove('show')}});
 }
-function setupExplorer(win){const area=$('#fileArea',win),path=$('#explorerPath',win),search=$('#explorerSearch',win);const data={Desktop:[['Projects','folder','📁'],['Documents','folder','📁'],['Pictures','folder','🖼️'],['Welcome.txt','file','📄'],['Notes.xlsx','file','📊'],['hello.py','file','🐍']],Home:[['Desktop','folder','🖥️'],['Downloads','folder','⬇️'],['Documents','folder','📁'],['Pictures','folder','🖼️']],Downloads:[['setup-demo.exe','file','📦'],['wallpaper.jpg','file','🖼️']],Documents:[['Project brief.docx','file','📝'],['Meeting notes.txt','file','📄']],Pictures:[['Wallpaper.png','file','🖼️'],['Screenshot.png','file','🖼️']],'This PC':[['Local Disk (C:)','folder','💽'],['Documents','folder','📁'],['Downloads','folder','⬇️']],'Cloud Drive':[['Shared','folder','☁️'],['Projects','folder','📁'],['Welcome.txt','file','📄']]};let current='Desktop',history=['Desktop'],hIndex=0,selected=null;
- const render=()=>{path.textContent='⌂  This PC  ›  '+current;const rows=data[current]||[];const q=search.value.trim().toLowerCase();const filtered=rows.filter(x=>x[0].toLowerCase().includes(q));area.innerHTML='';if(!filtered.length){area.innerHTML='<div class="file-empty">This folder is empty or no items match your search.</div>';return}filtered.forEach(item=>{const b=document.createElement('button');b.className='file-item'+(selected===item[0]?' selected':'');b.innerHTML=`<b>${item[2]}</b>${escapeText(item[0])}`;b.addEventListener('click',()=>{selected=item[0];render()});b.addEventListener('dblclick',()=>{if(item[1]==='folder')navigate(item[0]);else showToast('Demo file selected: '+item[0])});area.appendChild(b)})};
- const escapeText=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const navigate=name=>{if(!data[name])data[name]=[];current=name;$$('[data-folder]',win).forEach(b=>b.classList.toggle('active',b.dataset.folder===current));history=history.slice(0,hIndex+1);history.push(name);hIndex=history.length-1;selected=null;search.value='';render()};
- $$('[data-folder]',win).forEach(b=>b.onclick=()=>navigate(b.dataset.folder));
- $('[data-ex-back]',win).onclick=()=>{if(hIndex>0){hIndex--;current=history[hIndex];selected=null;render()}};$('[data-ex-forward]',win).onclick=()=>{if(hIndex<history.length-1){hIndex++;current=history[hIndex];selected=null;render()}};$('[data-ex-up]',win).onclick=()=>navigate('Home');
- $('[data-ex-new]',win).onclick=()=>{const name=prompt('Name your new folder:','New folder');if(!name||!name.trim())return;data[current]=data[current]||[];if(data[current].some(x=>x[0].toLowerCase()===name.trim().toLowerCase())){showToast('An item with that name already exists');return}data[current].push([name.trim(),'folder','📁']);render();showToast('Folder created in this demo session')};search.addEventListener('input',render);render();
+
+function setupExplorer(win){
+  const area=$('#fileArea',win),path=$('#explorerPath',win),search=$('#explorerSearch',win);
+  const tools=$('.explorer-tools',win);
+  const data={Desktop:[['Projects','folder','📁'],['Documents','folder','📁'],['Pictures','folder','🖼️'],['Welcome.txt','file','📄'],['Notes.xlsx','file','📊'],['hello.py','file','🐍']],Home:[['Desktop','folder','🖥️'],['Downloads','folder','⬇️'],['Documents','folder','📁'],['Pictures','folder','🖼️']],Downloads:[['setup-demo.exe','file','📦'],['wallpaper.jpg','file','🖼️']],Documents:[['Project brief.docx','file','📝'],['Meeting notes.txt','file','📄']],Pictures:[['Wallpaper.png','file','🖼️'],['Screenshot.png','file','🖼️']],'This PC':[['Local Disk (C:)','folder','💽'],['Documents','folder','📁'],['Downloads','folder','⬇️']],'Cloud Drive':[]};
+  let current='Desktop',history=['Desktop'],hIndex=0,selected=null,selectedCloudPath=null,cloudFiles=[];
+  const escapeText=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const renderLocal=()=>{
+    path.textContent='⌂  This PC  ›  '+current;
+    const rows=data[current]||[],q=search.value.trim().toLowerCase();
+    const filtered=rows.filter(x=>x[0].toLowerCase().includes(q));
+    area.innerHTML='';
+    if(!filtered.length){area.innerHTML='<div class="file-empty">This folder is empty or no items match your search.</div>';return}
+    filtered.forEach(item=>{
+      const b=document.createElement('button');b.className='file-item'+(selected===item[0]?' selected':'');
+      b.innerHTML=`<b>${item[2]}</b>${escapeText(item[0])}`;
+      b.addEventListener('click',()=>{selected=item[0];selectedCloudPath=null;renderLocal()});
+      b.addEventListener('dblclick',()=>{if(item[1]==='folder')navigate(item[0]);else showToast('Demo file selected: '+item[0])});
+      area.appendChild(b);
+    });
+  };
+  const renderCloud=async()=>{
+    if(!activeProfile||activeProfile.isGuest||!supabaseClient){area.innerHTML='<div class="file-empty">Sign in to use your private Logic Nest Cloud Drive.</div>';return}
+    path.textContent='☁  Logic Nest Cloud Drive  ›  My files';
+    area.innerHTML='<div class="file-empty">Loading your private cloud files…</div>';
+    const {data,error}=await supabaseClient.storage.from('workspace-files').list(activeProfile.id+'/files',{
+      limit:100,sortBy:{column:'created_at',order:'desc'}
+    });
+    if(error){area.innerHTML='<div class="file-empty">Cloud storage error: '+escapeText(error.message)+'</div>';return}
+    cloudFiles=(data||[]).filter(x=>x.id!==null);
+    const q=search.value.trim().toLowerCase();
+    const files=cloudFiles.filter(x=>x.name.toLowerCase().includes(q));
+    area.innerHTML=files.length?'':'<div class="file-empty">Your cloud drive is empty. Use Upload to add a file.</div>';
+    files.forEach(item=>{
+      const b=document.createElement('button');b.className='file-item'+(selected===item.name?' selected':'');
+      b.innerHTML=`<b>${item.metadata?.mimetype?.startsWith('image/')?'🖼️':'📄'}</b>${escapeText(item.name)}`;
+      b.addEventListener('click',()=>{selected=item.name;selectedCloudPath=activeProfile.id+'/files/'+item.name;renderCloud()});
+      b.addEventListener('dblclick',async()=>{
+        const full=activeProfile.id+'/files/'+item.name;
+        const {data:urlData,error:urlError}=await supabaseClient.storage.from('workspace-files').createSignedUrl(full,90);
+        if(urlError){showToast(urlError.message||'Could not open file');return}
+        window.open(urlData.signedUrl,'_blank','noopener,noreferrer');
+      });
+      area.appendChild(b);
+    });
+  };
+  const render=()=>current==='Cloud Drive'?renderCloud():renderLocal();
+  const navigate=name=>{
+    if(!data[name])data[name]=[];current=name;
+    $$('[data-folder]',win).forEach(b=>b.classList.toggle('active',b.dataset.folder===current));
+    history=history.slice(0,hIndex+1);history.push(name);hIndex=history.length-1;
+    selected=null;selectedCloudPath=null;search.value='';render();
+  };
+  $$('[data-folder]',win).forEach(b=>b.onclick=()=>navigate(b.dataset.folder));
+  $('[data-ex-back]',win).onclick=()=>{if(hIndex>0){hIndex--;current=history[hIndex];selected=null;selectedCloudPath=null;render()}};
+  $('[data-ex-forward]',win).onclick=()=>{if(hIndex<history.length-1){hIndex++;current=history[hIndex];selected=null;selectedCloudPath=null;render()}};
+  $('[data-ex-up]',win).onclick=()=>navigate('Home');
+  $('[data-ex-new]',win).onclick=()=>{
+    if(current==='Cloud Drive'){showToast('Cloud folders are not supported yet. Upload files to My files.');return}
+    const name=prompt('Name your new folder:','New folder');if(!name||!name.trim())return;
+    data[current]=data[current]||[];
+    if(data[current].some(x=>x[0].toLowerCase()===name.trim().toLowerCase())){showToast('An item with that name already exists');return}
+    data[current].push([name.trim(),'folder','📁']);render();showToast('Folder created in this demo session');
+  };
+  const upload=document.createElement('button');upload.type='button';upload.textContent='☁ Upload';upload.title='Upload to your private cloud drive';upload.style.cssText='border:1px solid #b7cce3;border-radius:6px;background:#eaf3fc;color:#285d91;padding:6px 9px;font-size:11px;white-space:nowrap';
+  const remove=document.createElement('button');remove.type='button';remove.textContent='Delete';remove.title='Delete selected cloud file';remove.style.cssText=upload.style.cssText;
+  const fileInput=document.createElement('input');fileInput.type='file';fileInput.multiple=true;fileInput.hidden=true;fileInput.accept='image/png,image/jpeg,image/webp,image/gif,application/pdf,text/plain,text/markdown';
+  tools.append(upload,remove,fileInput);
+  upload.onclick=()=>{
+    if(!activeProfile||activeProfile.isGuest){showToast('Sign in to upload files to your private cloud drive');return}
+    fileInput.click();
+  };
+  fileInput.onchange=async()=>{
+    const files=[...(fileInput.files||[])];if(!files.length)return;
+    if(!activeProfile||activeProfile.isGuest){showToast('Sign in to upload');return}
+    for(const file of files){
+      if(file.size>10*1024*1024){showToast(file.name+' is larger than the 10 MB limit');continue}
+      const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_').slice(0,120)||'upload';
+      const objectPath=activeProfile.id+'/files/'+Date.now()+'-'+safeName;
+      const {error}=await supabaseClient.storage.from('workspace-files').upload(objectPath,file,{contentType:file.type||'application/octet-stream',upsert:false});
+      if(error){showToast(file.name+': '+error.message);continue}
+      await logWorkspaceActivity('file_uploaded',null,{name:file.name,size:file.size});
+      showToast('Uploaded '+file.name+' to Logic Nest Cloud Drive');
+    }
+    fileInput.value='';if(current==='Cloud Drive')await renderCloud();
+  };
+  remove.onclick=async()=>{
+    if(current!=='Cloud Drive'||!selectedCloudPath){showToast('Select a cloud file first');return}
+    if(!confirm('Delete '+selected+' from your private cloud drive?'))return;
+    const {error}=await supabaseClient.storage.from('workspace-files').remove([selectedCloudPath]);
+    if(error){showToast(error.message||'Could not delete cloud file');return}
+    await logWorkspaceActivity('file_deleted',null,{name:selected});
+    selected=null;selectedCloudPath=null;await renderCloud();showToast('Cloud file deleted');
+  };
+  search.addEventListener('input',render);render();
 }
 function setupSettings(win){const content=$('#settingsContent',win);const views={system:`<h2>System</h2><p>Manage your LOGIC NEST demo workspace settings.</p><div class="setting-card"><strong>Display</strong><small>Screen size and window layout are controlled by your browser window.</small></div><div class="setting-card"><strong>Notifications</strong><small>Demo notifications and status messages</small><label><input class="settings-toggle" type="checkbox" checked> Enable workspace notifications</label></div>`,personalization:`<h2>Personalization</h2><p>Choose an accent color for this local workspace.</p><div class="setting-card"><strong>Accent color</strong><small>Changes are applied immediately to highlighted interface details.</small><div class="accent-row"><button class="accent-chip" data-accent="#62a7ff" style="background:#62a7ff" aria-label="Blue"></button><button class="accent-chip" data-accent="#8b7cf6" style="background:#8b7cf6" aria-label="Violet"></button><button class="accent-chip" data-accent="#26b99a" style="background:#26b99a" aria-label="Green"></button><button class="accent-chip" data-accent="#e49a45" style="background:#e49a45" aria-label="Amber"></button></div></div>`,about:`<h2>About</h2><p>LOGIC NEST Workspace is a standalone browser-based desktop interface prototype.</p><div class="setting-card"><strong>LOGIC NEST Workspace · Version 5.0</strong><small>Local front-end demo · No remote desktop host, school login, or cloud storage is connected.</small></div>`};
  $$('[data-setting-tab]',win).forEach(b=>b.onclick=()=>{$$('[data-setting-tab]',win).forEach(x=>x.classList.remove('active'));b.classList.add('active');content.innerHTML=views[b.dataset.settingTab];wireAccents()});function wireAccents(){$$('[data-accent]',content).forEach(b=>b.onclick=()=>{document.documentElement.style.setProperty('--blue',b.dataset.accent);showToast('Workspace accent updated')})}wireAccents();
 }
 function setupPython(win){const inp=$('#pyInput',win),out=$('#pyOutput',win);inp.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const cmd=inp.value.trim();if(!cmd)return;const line=document.createElement('div');line.textContent='>>> '+cmd;out.appendChild(line);const result=document.createElement('div');if(/^print\((['"])(.*)\1\)$/.test(cmd)){result.textContent=cmd.match(/^print\((['"])(.*)\1\)$/)[2]}else if(/^[0-9+*/(). -]+$/.test(cmd)){try{const v=Function('"use strict";return ('+cmd+')')();result.textContent=String(v)}catch{result.textContent='Demo could not evaluate that expression'}}else{result.textContent='Demo console: command not executed'}out.appendChild(result);inp.value='';out.scrollTop=out.scrollHeight})}
 
-// Local profile model. Passwords are never saved in plain text; only a salted verifier is stored.
-const ACCOUNT_STORE='logicNest.localProfiles.v1', SESSION_STORE='logicNest.activeProfile.v1';
-let localProfiles=[], activeProfile=null;
+
+// Logic Nest cloud account layer — Supabase Auth + Row Level Security.
 const APP_ACCESS_LIST=[['browser','Web Browser'],['explorer','File Explorer'],['code','Code Editor'],['python','Python'],['blender','Blender'],['node','Node.js'],['remote','Windows Desktop'],['settings','Settings'],['store','App Catalog'],['activity','Session Center']];
-function loadProfiles(){try{const v=JSON.parse(localStorage.getItem(ACCOUNT_STORE)||'[]');localProfiles=Array.isArray(v)?v:[]}catch{localProfiles=[]}let changed=false;for(const p of localProfiles){if(!p.role){p.role='user';changed=true}if(typeof p.enabled!=='boolean'){p.enabled=true;changed=true}if(!p.avatar){p.avatar='🧠';changed=true}if(!Array.isArray(p.appAccess)){p.appAccess=APP_ACCESS_LIST.map(x=>x[0]);changed=true}else{for(const [appId] of APP_ACCESS_LIST){if(!p.appAccess.includes(appId)){p.appAccess.push(appId);changed=true}}}}if(localProfiles.length&&!localProfiles.some(p=>p.role==='admin')){localProfiles[0].role='admin';changed=true}if(changed){try{localStorage.setItem(ACCOUNT_STORE,JSON.stringify(localProfiles))}catch{}}}
-function saveProfiles(){try{localStorage.setItem(ACCOUNT_STORE,JSON.stringify(localProfiles));return true}catch{setAuthMessage('Browser storage is unavailable. Enable site storage to save a local profile.',true);return false}}
-function hexBytes(bytes){return [...new Uint8Array(bytes)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-async function derivePasswordVerifier(password,salt){if(!window.crypto?.subtle)throw new Error('Secure password verification is not available in this browser. Try a recent version of Chrome or Edge.');const enc=new TextEncoder();const key=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:120000,hash:'SHA-256'},key,256);return hexBytes(bits)}
-function setAuthMessage(message,isError=false,isSuccess=false){const el=$('#authMessage');el.textContent=message;el.classList.toggle('error',!!isError);el.classList.toggle('success',!!isSuccess)}
-function setAuthMode(mode){const signIn=mode==='signin';$('#signInForm').classList.toggle('auth-hidden',!signIn);$('#signUpForm').classList.toggle('auth-hidden',signIn);$('#showSignIn').classList.toggle('active',signIn);$('#showSignUp').classList.toggle('active',!signIn);$('#authTitle').textContent=signIn?'Welcome back':'Create your profile';$('#authSubtitle').textContent=signIn?'Sign in with a local Logic Nest profile.':'Set up a local Logic Nest profile to get started.';setAuthMessage(signIn?'Your profile is stored only in this browser.':'Demo only: do not use a password you use for another service.');}
+const SUPABASE_URL='https://lpynccsiitfhpqlbbxnf.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_fo67VmtcDzQ0xCppsYrROg_zxO3Pw7X';
+let supabaseClient=null, localProfiles=[], activeProfile=null;
+const supabaseReady=import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm').then(({createClient})=>{
+  supabaseClient=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
+    auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}
+  });
+  return supabaseClient;
+});
+function setAuthMessage(message,isError=false,isSuccess=false){
+  const el=$('#authMessage');el.textContent=message;
+  el.classList.toggle('error',!!isError);el.classList.toggle('success',!!isSuccess);
+}
+function setAuthMode(mode){
+  const signIn=mode==='signin';
+  $('#signInForm').classList.toggle('auth-hidden',!signIn);
+  $('#signUpForm').classList.toggle('auth-hidden',signIn);
+  $('#showSignIn').classList.toggle('active',signIn);
+  $('#showSignUp').classList.toggle('active',!signIn);
+  $('#authTitle').textContent=signIn?'Welcome back':'Create your cloud account';
+  $('#authSubtitle').textContent=signIn?'Sign in with your Logic Nest cloud account.':'Create an account to sync your profile and workspace data.';
+  setAuthMessage(signIn?'Your account is protected by Supabase Auth.':'A verification email may be required before your first sign-in.');
+}
 function initials(name){return String(name||'LN').trim().split(/\s+/).slice(0,2).map(x=>x[0]?.toUpperCase()||'').join('')||'LN'}
-function updateProfileUI(){const name=activeProfile?.displayName||'Logic Nest Guest',email=activeProfile?.email||'Guest profile',short=initials(name),avatar=activeProfile?.avatar||short;$('#profileBtn').textContent=avatar;$('#menuAvatar').textContent=avatar;$('#menuProfileName').textContent=name;$('#menuProfileEmail').textContent=email;$('#adminSidebarBtn').hidden=activeProfile?.role!=='admin';const heading=$('.welcome h1');if(heading)heading.textContent='Welcome, '+name.split(/\s+/)[0]+'.';const greeting=$('.welcome p');if(greeting)greeting.textContent=loadWorkspaceSettings().welcomeText||'Launch your favorite applications and open your Windows desktop from one place.';applyWorkspaceSettings();applyAppAccessVisibility();applyFavoriteUI();renderRecentPreview();refreshActivityCenter();}
-function showAuth(mode){$('#authGate').classList.add('show');$('#profileMenu').classList.remove('show');$('#startMenu').classList.remove('show');setAuthMode(mode|| (localProfiles.length?'signin':'signup'));if(localProfiles.length){$('#loginEmail').value=localProfiles[0].email||'';} }
-function enterWorkspace(profile,persist=true){activeProfile=profile;if(persist){try{localStorage.setItem(SESSION_STORE,profile.id)}catch{}}else{try{localStorage.removeItem(SESSION_STORE)}catch{}}$('#authGate').classList.remove('show');updateProfileUI();showToast('Welcome to Logic Nest, '+(profile.displayName||'Guest'))}
-function signOut(switching=false){activeProfile=null;try{localStorage.removeItem(SESSION_STORE)}catch{};for(const state of winState.values())state.el.remove();winState.clear();updateTaskbar();showAuth(localProfiles.length?'signin':'signup');setAuthMessage(switching?'Choose a profile and sign in to switch accounts.':'You have signed out of this local profile.');}
-function initAuth(){loadProfiles();let session=null;try{session=localStorage.getItem(SESSION_STORE)}catch{}const match=localProfiles.find(p=>p.id===session&&p.enabled!==false);if(match){activeProfile=match;$('#authGate').classList.remove('show');updateProfileUI()}else{showAuth(localProfiles.length?'signin':'signup')}}
-$('#showSignIn').onclick=()=>setAuthMode('signin');$('#showSignUp').onclick=()=>setAuthMode('signup');
-$('#signUpForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('#newName').value.trim(),email=$('#newEmail').value.trim().toLowerCase(),password=$('#newPassword').value,confirm=$('#confirmPassword').value;if(name.length<2){setAuthMessage('Please enter a display name with at least two characters.',true);return}if(password.length<8){setAuthMessage('Use at least 8 characters for this demo password.',true);return}if(password!==confirm){setAuthMessage('The passwords do not match.',true);return}if(localProfiles.some(p=>p.email===email)){setAuthMessage('A local profile with this email already exists. Sign in instead.',true);return}const btn=$('#signUpForm button[type=submit]');btn.disabled=true;btn.textContent='Creating profile…';try{const salt=hexBytes(crypto.getRandomValues(new Uint8Array(16))),verifier=await derivePasswordVerifier(password,salt);const profile={id:'ln-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),displayName:name,email,salt,verifier,createdAt:new Date().toISOString(),role:localProfiles.length===0?'admin':'user',enabled:true,avatar:'🧠',appAccess:APP_ACCESS_LIST.map(x=>x[0])};localProfiles.push(profile);if(!saveProfiles()){localProfiles=localProfiles.filter(p=>p.id!==profile.id);return}enterWorkspace(profile);$('#signUpForm').reset()}catch(err){setAuthMessage(err.message||'Could not create the local profile.',true)}finally{btn.disabled=false;btn.textContent='Create local profile'}});
-$('#signInForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('#loginEmail').value.trim().toLowerCase(),password=$('#loginPassword').value,profile=localProfiles.find(p=>p.email===email);if(!profile){setAuthMessage('No local profile found for that email. Create a profile first.',true);return}if(profile.enabled===false){setAuthMessage('This local profile has been disabled by the workspace administrator.',true);return}const btn=$('#signInForm button[type=submit]');btn.disabled=true;btn.textContent='Checking…';try{const verifier=await derivePasswordVerifier(password,profile.salt);if(verifier!==profile.verifier){setAuthMessage('The email or password is incorrect.',true);return}enterWorkspace(profile);$('#signInForm').reset()}catch(err){setAuthMessage(err.message||'Could not sign in.',true)}finally{btn.disabled=false;btn.textContent='Sign in to Logic Nest'}});
-$('#continueGuest').onclick=()=>{enterWorkspace({id:'guest-'+Date.now(),displayName:'Guest',email:'Guest profile',isGuest:true},false)};
-function loadWorkspaceSettings(){try{return JSON.parse(localStorage.getItem('logicNest.workspaceSettings.v1')||'{}')||{}}catch{return {}}}
-function saveWorkspaceSettings(data){try{localStorage.setItem('logicNest.workspaceSettings.v1',JSON.stringify(data));return true}catch{showToast('Could not save workspace settings in this browser');return false}}
-function applyWorkspaceSettings(){const cfg=loadWorkspaceSettings();if(cfg.accent)document.documentElement.style.setProperty('--blue',cfg.accent);const brand=$('.brand');if(brand&&cfg.workspaceName)brand.lastElementChild.innerHTML=escapeHtml(cfg.workspaceName)+'<small>VIRTUAL WORKSPACE</small>';const eyebrow=$('.welcome .eyebrow');if(eyebrow&&cfg.workspaceName)eyebrow.textContent=cfg.workspaceName.toUpperCase()+' VIRTUAL WORKSPACE';}
-function applyAppAccessVisibility(){if(!activeProfile)return;$$('.app-card').forEach(card=>{const id=card.dataset.app;const allowed=activeProfile.isGuest||activeProfile.role==='admin'||!Array.isArray(activeProfile.appAccess)||activeProfile.appAccess.includes(id);card.classList.toggle('app-restricted',!allowed);const badge=$('.app-meta',card);if(badge)badge.textContent=allowed?(id==='remote'?'DESKTOP':'APP'):'LOCKED';});}
+function updateProfileUI(){
+  const name=activeProfile?.displayName||'Logic Nest Guest',email=activeProfile?.email||'Guest profile';
+  const avatar=activeProfile?.avatar||initials(name);
+  $('#profileBtn').textContent=avatar;$('#menuAvatar').textContent=avatar;
+  $('#menuProfileName').textContent=name;$('#menuProfileEmail').textContent=email;
+  $('#adminSidebarBtn').hidden=activeProfile?.role!=='admin';
+  const heading=$('.welcome h1');if(heading)heading.textContent='Welcome, '+name.split(/\s+/)[0]+'.';
+  const greeting=$('.welcome p');if(greeting)greeting.textContent=loadWorkspaceSettings().welcomeText||'Launch your favorite applications and open your Windows desktop from one place.';
+  applyWorkspaceSettings();applyAppAccessVisibility();applyFavoriteUI();renderRecentPreview();refreshActivityCenter();
+}
+function showAuth(mode){
+  $('#authGate').classList.add('show');$('#profileMenu').classList.remove('show');$('#startMenu').classList.remove('show');
+  setAuthMode(mode||'signin');
+}
+function clearWorkspaceSession(showGate=true){
+  activeProfile=null;localProfiles=[];cloudFavorites=[];cloudActivity=[];guestFavorites=[];
+  for(const state of winState.values())state.el.remove();winState.clear();updateTaskbar();
+  if(showGate)showAuth('signin');
+}
+async function loadCloudWorkspace(user){
+  if(!user?.id)throw new Error('The signed-in account could not be identified.');
+  if(activeProfile?.id===user.id)return activeProfile;
+  const {data:profile,error:profileError}=await supabaseClient.from('workspace_profiles')
+    .select('id,email,display_name,avatar_path,role,is_disabled,preferences,created_at')
+    .eq('id',user.id).maybeSingle();
+  if(profileError)throw profileError;
+  if(!profile)throw new Error('Your cloud workspace profile is not ready yet. Confirm your email, then sign in again.');
+  if(profile.is_disabled){
+    await supabaseClient.auth.signOut({scope:'local'});
+    clearWorkspaceSession(true);
+    setAuthMessage('Workspace access is disabled for this account. Contact the Logic Nest administrator.',true);
+    return null;
+  }
+  const [permissionResult,favoriteResult,activityResult]=await Promise.all([
+    supabaseClient.from('workspace_app_permissions').select('app_id,enabled').eq('user_id',user.id),
+    supabaseClient.from('workspace_favorites').select('app_id').eq('user_id',user.id),
+    supabaseClient.from('workspace_activity').select('id,app_id,details,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(100)
+  ]);
+  if(permissionResult.error)throw permissionResult.error;
+  if(favoriteResult.error)throw favoriteResult.error;
+  if(activityResult.error)throw activityResult.error;
+  const preferences=profile.preferences||{};
+  activeProfile={
+    id:profile.id,email:user.email||profile.email,displayName:profile.display_name||'Logic Nest User',
+    role:profile.role,enabled:!profile.is_disabled,avatar:preferences.avatar||'🧠',
+    avatarPath:profile.avatar_path||null,
+    appAccess:(permissionResult.data||[]).filter(x=>x.enabled).map(x=>x.app_id),
+    preferences,createdAt:profile.created_at
+  };
+  cloudFavorites=(favoriteResult.data||[]).map(x=>x.app_id);
+  cloudActivity=(activityResult.data||[]).map(x=>({
+    id:x.app_id,title:x.details?.title||x.app_id,icon:x.details?.icon||'◉',
+    at:x.created_at,recordId:x.id
+  }));
+  $('#authGate').classList.remove('show');
+  updateProfileUI();
+  showToast('Cloud workspace ready. Welcome, '+activeProfile.displayName.split(/\s+/)[0]+'.');
+  return activeProfile;
+}
+function enterWorkspace(profile){
+  activeProfile=profile;cloudFavorites=[];cloudActivity=[];guestFavorites=[];
+  $('#authGate').classList.remove('show');updateProfileUI();showToast('Welcome to Logic Nest, Guest');
+}
+async function signOut(switching=false){
+  if(activeProfile&&!activeProfile.isGuest&&supabaseClient){
+    const {error}=await supabaseClient.auth.signOut({scope:'local'});
+    if(error){showToast(error.message||'Could not sign out');return}
+  }
+  clearWorkspaceSession(true);
+  setAuthMessage(switching?'Sign in with another Logic Nest account.':'You have signed out of Logic Nest.');
+}
+async function initAuth(){
+  setAuthMode('signin');setAuthMessage('Connecting to Logic Nest cloud services…');
+  try{
+    await supabaseReady;
+    supabaseClient.auth.onAuthStateChange((_event,session)=>{
+      window.setTimeout(()=>{
+        if(session?.user)loadCloudWorkspace(session.user).catch(err=>setAuthMessage(err.message||'Could not load your cloud profile.',true));
+        else if(activeProfile&&!activeProfile.isGuest)clearWorkspaceSession(true);
+      },0);
+    });
+    const {data,error}=await supabaseClient.auth.getSession();
+    if(error)throw error;
+    if(data.session?.user)await loadCloudWorkspace(data.session.user);
+    else{showAuth('signin');setAuthMessage('Sign in to your Logic Nest account, or create a new one.')}
+  }catch(err){
+    showAuth('signin');
+    setAuthMessage('Cloud connection failed: '+(err.message||'Unknown error')+'. Check your connection and reload.',true);
+  }
+}
+$('#showSignIn').onclick=()=>setAuthMode('signin');
+$('#showSignUp').onclick=()=>setAuthMode('signup');
+$('#signUpForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('#newName').value.trim(),email=$('#newEmail').value.trim().toLowerCase();
+  const password=$('#newPassword').value,confirm=$('#confirmPassword').value;
+  if(name.length<2){setAuthMessage('Please enter a display name with at least two characters.',true);return}
+  if(password.length<10){setAuthMessage('Use at least 10 characters for your password.',true);return}
+  if(password!==confirm){setAuthMessage('The passwords do not match.',true);return}
+  const btn=$('#signUpForm button[type=submit]');btn.disabled=true;btn.textContent='Creating account…';
+  try{
+    await supabaseReady;
+    const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{display_name:name}}});
+    if(error)throw error;
+    $('#signUpForm').reset();
+    if(!data.session){
+      setAuthMode('signin');
+      setAuthMessage('Account created. Check your email for a verification link, then return here and sign in.',false,true);
+    }else{
+      await loadCloudWorkspace(data.user);
+    }
+  }catch(err){setAuthMessage(err.message||'Could not create your cloud account.',true)}
+  finally{btn.disabled=false;btn.textContent='Create cloud account'}
+});
+$('#signInForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const email=$('#loginEmail').value.trim().toLowerCase(),password=$('#loginPassword').value;
+  const btn=$('#signInForm button[type=submit]');btn.disabled=true;btn.textContent='Signing in…';
+  try{
+    await supabaseReady;
+    const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+    if(error)throw error;
+    $('#signInForm').reset();
+    await loadCloudWorkspace(data.user);
+  }catch(err){setAuthMessage(err.message||'Could not sign in.',true)}
+  finally{btn.disabled=false;btn.textContent='Sign in to Logic Nest'}
+});
+$('#continueGuest').onclick=()=>enterWorkspace({id:'guest-'+Date.now(),displayName:'Guest',email:'Guest profile',role:'guest',isGuest:true,appAccess:APP_ACCESS_LIST.map(x=>x[0]),preferences:{}});
+function loadWorkspaceSettings(){return activeProfile?.preferences?.workspace||{}}
+async function saveWorkspaceSettings(data){
+  if(!activeProfile||activeProfile.isGuest){showToast('Sign in to save cloud preferences');return false}
+  const preferences={...(activeProfile.preferences||{}),workspace:data,avatar:activeProfile.avatar||'🧠'};
+  const {error}=await supabaseClient.rpc('workspace_update_my_profile',{
+    p_display_name:activeProfile.displayName,p_avatar_path:activeProfile.avatarPath||null,p_preferences:preferences
+  });
+  if(error){showToast(error.message||'Could not save cloud preferences');return false}
+  activeProfile.preferences=preferences;return true;
+}
+function applyWorkspaceSettings(){
+  const cfg=loadWorkspaceSettings();
+  if(cfg.accent)document.documentElement.style.setProperty('--blue',cfg.accent);
+  const brand=$('.brand');
+  if(brand&&cfg.workspaceName)brand.lastElementChild.innerHTML=escapeHtml(cfg.workspaceName)+'<small>VIRTUAL WORKSPACE</small>';
+  const eyebrow=$('.welcome .eyebrow');
+  if(eyebrow&&cfg.workspaceName)eyebrow.textContent=cfg.workspaceName.toUpperCase()+' VIRTUAL WORKSPACE';
+}
+function applyAppAccessVisibility(){
+  if(!activeProfile)return;
+  $$('.app-card').forEach(card=>{
+    const id=card.dataset.app;
+    const allowed=activeProfile.isGuest||activeProfile.role==='admin'||(Array.isArray(activeProfile.appAccess)&&activeProfile.appAccess.includes(id));
+    card.classList.toggle('app-restricted',!allowed);
+    const badge=$('.app-meta',card);if(badge)badge.textContent=allowed?(id==='remote'?'DESKTOP':'APP'):'LOCKED';
+  });
+}
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
-function setupAdmin(win){if(activeProfile?.role!=='admin'){showToast('Administrator access is required');win.remove();winState.delete('admin');updateTaskbar();return}const root=$('.admin-ui',win);if(!root)return;const switchTab=(tab)=>{$$('.admin-tabs button',root).forEach(b=>b.classList.toggle('active',b.dataset.adminTab===tab));$$('[data-admin-panel]',root).forEach(p=>p.classList.toggle('admin-hidden',p.dataset.adminPanel!==tab));};$$('[data-admin-tab]',root).forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.adminTab)));renderAdminDashboard(root);}
-function renderAdminDashboard(root){
- if(activeProfile?.role!=='admin'){showToast('Administrator access is required');return}
- const overview=$('#adminOverview',root),users=$('#adminUsers',root),perms=$('#adminPermissions',root),workspace=$('#adminWorkspace',root);
- const adminCount=localProfiles.filter(p=>p.role==='admin').length, enabledCount=localProfiles.filter(p=>p.enabled!==false).length;
- overview.innerHTML=`<div class="admin-stat-grid"><article class="admin-stat"><span>Local profiles</span><strong>${localProfiles.length}</strong><small>Saved in this browser</small></article><article class="admin-stat"><span>Active profiles</span><strong>${enabledCount}</strong><small>Can sign in locally</small></article><article class="admin-stat"><span>Administrators</span><strong>${adminCount}</strong><small>Local admin roles</small></article><article class="admin-stat"><span>Available apps</span><strong>${APP_ACCESS_LIST.length}</strong><small>Permission-controlled apps</small></article></div><div class="admin-card"><div class="admin-card-head"><div><h3>Workspace status</h3><p>Local browser profile store and access settings</p></div><span class="admin-status-dot">● Local</span></div><div class="admin-info-grid"><div><small>Signed in as</small><b>${escapeHtml(activeProfile.displayName)} · Administrator</b></div><div><small>Storage</small><b>Browser localStorage</b></div><div><small>Remote services</small><b>Not connected</b></div></div><button class="admin-primary" data-admin-jump="users">Manage users →</button></div><div class="admin-card"><h3>Recent profiles</h3>${localProfiles.slice().sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||''))).slice(0,5).map(p=>`<div class="admin-user-line"><span class="admin-mini-avatar">${escapeHtml(p.avatar||'🧠')}</span><span class="admin-user-name"><b>${escapeHtml(p.displayName||'Unnamed')}</b><small>${escapeHtml(p.email||'Guest')}</small></span><span class="admin-role-pill">${escapeHtml(p.role||'user')}</span><span class="admin-state ${p.enabled===false?'off':'on'}">${p.enabled===false?'Disabled':'Active'}</span></div>`).join('')||'<p class="admin-muted">No local profiles have been created.</p>'}</div>`;
- users.innerHTML=`<div class="admin-section-intro"><div><h3>User management</h3><p>Create local profiles, change roles, enable/disable access and select profile pictures.</p></div><span class="admin-count">${localProfiles.length} profiles</span></div><form class="admin-card admin-create-form" id="adminCreateUser"><h4>Create a local profile</h4><div class="admin-form-grid"><label>Display name<input name="name" required minlength="2" maxlength="40" placeholder="New user"></label><label>Email address<input name="email" type="email" required placeholder="user@example.com"></label><label>Temporary password<input name="password" type="password" required minlength="8" placeholder="At least 8 characters"></label><label>Profile picture<select name="avatar"><option>🧠</option><option>🌟</option><option>🚀</option><option>🎨</option><option>🐱</option><option>🦊</option><option>🐼</option><option>🐸</option><option>🐧</option><option>🦉</option><option>🌈</option><option>⚡</option></select></label></div><button class="admin-primary" type="submit">＋ Create profile</button><p class="admin-muted">New profiles are ordinary users with access to all apps by default. They can change their password after signing in.</p></form><div class="admin-card"><h4>Profiles on this browser</h4><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Profile</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead><tbody id="adminUserRows"></tbody></table></div></div>`;
- renderAdminUserRows(root);
- $('#adminCreateUser',root).addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,name=f.elements.name.value.trim(),email=f.elements.email.value.trim().toLowerCase(),password=f.elements.password.value,avatar=f.elements.avatar.value;if(name.length<2||password.length<8){showToast('Enter a name and a password of at least 8 characters');return}if(localProfiles.some(p=>p.email===email)){showToast('A profile with this email already exists');return}const submit=$('button[type=submit]',f);submit.disabled=true;try{const salt=hexBytes(crypto.getRandomValues(new Uint8Array(16))),verifier=await derivePasswordVerifier(password,salt);localProfiles.push({id:'ln-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),displayName:name,email,salt,verifier,createdAt:new Date().toISOString(),role:'user',enabled:true,avatar,appAccess:APP_ACCESS_LIST.map(x=>x[0])});if(!saveProfiles())return;f.reset();showToast('Local profile created');renderAdminDashboard(root)}catch(err){showToast(err.message||'Could not create profile')}finally{submit.disabled=false}});
- perms.innerHTML=`<div class="admin-section-intro"><div><h3>App permissions</h3><p>Choose which applications each local user can open.</p></div></div><div class="admin-card"><label class="admin-select-label">Select a profile<select id="permissionProfile">${localProfiles.map(p=>`<option value="${escapeHtml(p.id)}">${escapeHtml(p.displayName)} · ${escapeHtml(p.email||'Guest')}</option>`).join('')}</select></label><div id="permissionChoices" class="permission-grid"></div><div class="admin-permission-actions"><button class="admin-secondary" id="allowAllApps">Allow all</button><button class="admin-secondary" id="denyAllApps">Clear all</button><button class="admin-primary" id="saveAppPermissions">Save permissions</button></div><p class="admin-muted">Administrators always retain full access to the workspace. App restrictions apply to ordinary user profiles at launch.</p></div>`;
- const select=$('#permissionProfile',root),choices=$('#permissionChoices',root);const drawPerms=()=>{const p=localProfiles.find(x=>x.id===select.value);choices.innerHTML=APP_ACCESS_LIST.map(([id,label])=>`<label class="permission-item"><input type="checkbox" value="${id}" ${p?.appAccess?.includes(id)?'checked':''} ${p?.role==='admin'?'disabled':''}><span>${label}</span></label>`).join('');if(p?.role==='admin')choices.insertAdjacentHTML('beforeend','<div class="admin-muted permission-hint">Administrator profiles automatically have access to every app.</div>')};select.addEventListener('change',drawPerms);drawPerms();$('#allowAllApps',root).onclick=()=>$$('input[type=checkbox]',choices).forEach(x=>x.checked=true);$('#denyAllApps',root).onclick=()=>$$('input[type=checkbox]',choices).forEach(x=>x.checked=false);$('#saveAppPermissions',root).onclick=()=>{const p=localProfiles.find(x=>x.id===select.value);if(!p)return;p.appAccess=$$('input[type=checkbox]:checked',choices).map(x=>x.value);if(saveProfiles()){applyAppAccessVisibility();showToast('App permissions saved')}};
- const cfg=loadWorkspaceSettings();workspace.innerHTML=`<div class="admin-section-intro"><div><h3>Workspace customization</h3><p>Change the workspace label, welcome message and accent color.</p></div></div><form class="admin-card admin-create-form" id="workspaceForm"><div class="admin-form-grid"><label>Workspace name<input name="workspaceName" maxlength="32" value="${escapeHtml(cfg.workspaceName||'Logic Nest')}"></label><label>Welcome message<input name="welcomeText" maxlength="110" value="${escapeHtml(cfg.welcomeText||'Launch your favorite applications and open your Windows desktop from one place.')}"></label><label>Accent color<select name="accent"><option value="#62a7ff">Blue</option><option value="#8b7cf6">Violet</option><option value="#26b99a">Green</option><option value="#e49a45">Amber</option><option value="#e46d9b">Rose</option></select></label></div><button class="admin-primary" type="submit">Save workspace appearance</button></form><div class="admin-card"><h4>Workspace information</h4><div class="admin-info-grid"><div><small>Product</small><b>Logic Nest Workspace</b></div><div><small>Build</small><b>5.1 · Virtual desktop, app catalog & activity</b></div><div><small>Mode</small><b>Standalone local demo</b></div></div></div>`;
- if(cfg.accent)$('select[name="accent"]',workspace).value=cfg.accent;
- $('#workspaceForm',workspace).addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget,next={workspaceName:f.elements.workspaceName.value.trim()||'Logic Nest',welcomeText:f.elements.welcomeText.value.trim()||'Welcome to your workspace.',accent:f.elements.accent.value};if(saveWorkspaceSettings(next)){applyWorkspaceSettings();const greeting=$('.welcome p');if(greeting)greeting.textContent=next.welcomeText;showToast('Workspace appearance saved')}});
- $$('[data-admin-jump]',overview).forEach(b=>b.onclick=()=>{$('[data-admin-tab="'+b.dataset.adminJump+'"]',root).click()});
+
+function setupAdmin(win){
+  if(activeProfile?.role!=='admin'){showToast('Administrator access is required');win.remove();winState.delete('admin');updateTaskbar();return}
+  const root=$('.admin-ui',win);if(!root)return;
+  const switchTab=tab=>{
+    $$('.admin-tabs button',root).forEach(b=>b.classList.toggle('active',b.dataset.adminTab===tab));
+    $$('[data-admin-panel]',root).forEach(p=>p.classList.toggle('admin-hidden',p.dataset.adminPanel!==tab));
+  };
+  $$('[data-admin-tab]',root).forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.adminTab)));
+  renderAdminDashboard(root);
 }
-function renderAdminUserRows(root){const tbody=$('#adminUserRows',root);if(!tbody)return;tbody.innerHTML=localProfiles.map(p=>{const isSelf=p.id===activeProfile.id;return `<tr><td><div class="admin-user-cell"><span class="admin-mini-avatar">${escapeHtml(p.avatar||'🧠')}</span><span><b>${escapeHtml(p.displayName||'Unnamed')}</b><small>${escapeHtml(p.email||'No email')}</small></span></div></td><td><select data-role-for="${escapeHtml(p.id)}" ${isSelf?'disabled':''}><option value="user" ${p.role!=='admin'?'selected':''}>User</option><option value="admin" ${p.role==='admin'?'selected':''}>Admin</option></select></td><td><span class="admin-state ${p.enabled===false?'off':'on'}">${p.enabled===false?'Disabled':'Active'}</span></td><td><div class="admin-actions"><select data-avatar-for="${escapeHtml(p.id)}" title="Profile picture"><option ${p.avatar==='🧠'?'selected':''}>🧠</option><option ${p.avatar==='🌟'?'selected':''}>🌟</option><option ${p.avatar==='🚀'?'selected':''}>🚀</option><option ${p.avatar==='🎨'?'selected':''}>🎨</option><option ${p.avatar==='🐱'?'selected':''}>🐱</option><option ${p.avatar==='🦊'?'selected':''}>🦊</option><option ${p.avatar==='🐼'?'selected':''}>🐼</option><option ${p.avatar==='🐸'?'selected':''}>🐸</option><option ${p.avatar==='🐧'?'selected':''}>🐧</option><option ${p.avatar==='🦉'?'selected':''}>🦉</option><option ${p.avatar==='🌈'?'selected':''}>🌈</option><option ${p.avatar==='⚡'?'selected':''}>⚡</option></select><button data-toggle-user="${escapeHtml(p.id)}" ${isSelf?'disabled':''}>${p.enabled===false?'Enable':'Disable'}</button><button class="admin-delete" data-delete-user="${escapeHtml(p.id)}" ${isSelf?'disabled':''}>Delete</button></div></td></tr>`}).join('');
- $$('[data-role-for]',tbody).forEach(sel=>sel.addEventListener('change',()=>{const p=localProfiles.find(x=>x.id===sel.dataset.roleFor);if(!p)return;if(sel.value==='user'&&p.role==='admin'&&localProfiles.filter(x=>x.role==='admin').length===1){sel.value='admin';showToast('At least one administrator must remain');return}p.role=sel.value;saveProfiles();renderAdminDashboard(root)}));
- $$('[data-avatar-for]',tbody).forEach(sel=>sel.addEventListener('change',()=>{const p=localProfiles.find(x=>x.id===sel.dataset.avatarFor);if(p){p.avatar=sel.value;saveProfiles();if(p.id===activeProfile.id){activeProfile.avatar=p.avatar;updateProfileUI()}renderAdminUserRows(root)}}));
- $$('[data-toggle-user]',tbody).forEach(btn=>btn.addEventListener('click',()=>{const p=localProfiles.find(x=>x.id===btn.dataset.toggleUser);if(!p)return;if(p.role==='admin'&&p.enabled!==false&&localProfiles.filter(x=>x.role==='admin'&&x.enabled!==false).length===1){showToast('At least one active administrator must remain');return}p.enabled=p.enabled===false?true:false;saveProfiles();renderAdminDashboard(root);showToast(p.enabled?'Profile enabled':'Profile disabled')}));
- $$('[data-delete-user]',tbody).forEach(btn=>btn.addEventListener('click',()=>{const p=localProfiles.find(x=>x.id===btn.dataset.deleteUser);if(!p)return;if(p.role==='admin'&&localProfiles.filter(x=>x.role==='admin').length===1){showToast('The last administrator cannot be deleted');return}if(!confirm('Delete '+(p.displayName||'this profile')+' from this browser?'))return;localProfiles=localProfiles.filter(x=>x.id!==p.id);if(saveProfiles()){renderAdminDashboard(root);showToast('Profile deleted from this browser')}}));
+async function fetchWorkspaceAdminData(){
+  const [profilesResult,permissionsResult]=await Promise.all([
+    supabaseClient.from('workspace_profiles').select('id,email,display_name,role,is_disabled,preferences,created_at').order('created_at',{ascending:true}),
+    supabaseClient.from('workspace_app_permissions').select('user_id,app_id,enabled')
+  ]);
+  if(profilesResult.error)throw profilesResult.error;
+  if(permissionsResult.error)throw permissionsResult.error;
+  const permissionMap=new Map();
+  (permissionsResult.data||[]).forEach(x=>{
+    if(!permissionMap.has(x.user_id))permissionMap.set(x.user_id,[]);
+    if(x.enabled)permissionMap.get(x.user_id).push(x.app_id);
+  });
+  localProfiles=(profilesResult.data||[]).map(p=>({
+    id:p.id,email:p.email,displayName:p.display_name,role:p.role,
+    enabled:!p.is_disabled,avatar:p.preferences?.avatar||'🧠',
+    preferences:p.preferences||{},createdAt:p.created_at,
+    appAccess:permissionMap.get(p.id)||[]
+  }));
+  return localProfiles;
 }
-function setupAccount(win){const name=$('#accountName',win),email=$('#accountEmail',win);if(!activeProfile){showToast('Sign in to manage a profile');return}name.value=activeProfile.displayName||'';email.value=activeProfile.email||'';$('#accountAvatar',win).value=activeProfile.avatar||'🧠';$('#accountLocalStatus',win).textContent=activeProfile.isGuest?'You are exploring as a guest. Create a profile to save a local account.':'This profile is saved in this browser since '+new Date(activeProfile.createdAt||Date.now()).toLocaleDateString()+'.';$('#saveAccountProfile',win).onclick=()=>{const next=name.value.trim();if(next.length<2){showToast('Display name must contain at least two characters');return}activeProfile.displayName=next;activeProfile.avatar=$('#accountAvatar',win).value;if(!activeProfile.isGuest){const i=localProfiles.findIndex(p=>p.id===activeProfile.id);if(i>=0){localProfiles[i].displayName=next;localProfiles[i].avatar=activeProfile.avatar;saveProfiles()}}updateProfileUI();showToast('Profile updated')};$('#openSwitchProfile',win).onclick=()=>signOut(true);$('#changeAccountPassword',win).onclick=async()=>{if(activeProfile.isGuest){showToast('Create a local profile before changing a password');return}const old=$('#currentPassword',win).value,next=$('#updatedPassword',win).value;if(next.length<8){showToast('New password must be at least 8 characters');return}try{const current=await derivePasswordVerifier(old,activeProfile.salt);if(current!==activeProfile.verifier){showToast('Current password is incorrect');return}const salt=hexBytes(crypto.getRandomValues(new Uint8Array(16)));activeProfile.salt=salt;activeProfile.verifier=await derivePasswordVerifier(next,salt);const i=localProfiles.findIndex(p=>p.id===activeProfile.id);if(i>=0){localProfiles[i].salt=salt;localProfiles[i].verifier=activeProfile.verifier;saveProfiles()}$('#currentPassword',win).value='';$('#updatedPassword',win).value='';showToast('Local password updated')}catch(err){showToast(err.message||'Could not update password')}};$('#deleteLocalProfile',win).onclick=()=>{if(activeProfile.isGuest){showToast('Guest mode has no saved profile to delete');return}if(!confirm('Delete this Logic Nest profile from this browser? This cannot be undone.'))return;const previous=localProfiles.slice();localProfiles=localProfiles.filter(p=>p.id!==activeProfile.id);if(!saveProfiles()){localProfiles=previous;return}signOut();showToast('Local profile deleted')}}
-initAuth();
+async function renderAdminDashboard(root){
+  if(activeProfile?.role!=='admin'){showToast('Administrator access is required');return}
+  const overview=$('#adminOverview',root),users=$('#adminUsers',root),perms=$('#adminPermissions',root),workspace=$('#adminWorkspace',root);
+  overview.innerHTML='<div class="admin-card"><h3>Loading cloud workspace accounts…</h3></div>';
+  try{await fetchWorkspaceAdminData()}catch(err){overview.innerHTML='<div class="admin-card"><h3>Could not load workspace accounts</h3><p>'+escapeHtml(err.message)+'</p></div>';return}
+  const adminCount=localProfiles.filter(p=>p.role==='admin'&&p.enabled).length;
+  const enabledCount=localProfiles.filter(p=>p.enabled).length;
+  overview.innerHTML=`<div class="admin-stat-grid">
+    <article class="admin-stat"><span>Cloud accounts</span><strong>${localProfiles.length}</strong><small>Registered profiles</small></article>
+    <article class="admin-stat"><span>Active accounts</span><strong>${enabledCount}</strong><small>Workspace access enabled</small></article>
+    <article class="admin-stat"><span>Administrators</span><strong>${adminCount}</strong><small>Server-checked roles</small></article>
+    <article class="admin-stat"><span>Applications</span><strong>${APP_ACCESS_LIST.length}</strong><small>Permission-controlled apps</small></article>
+  </div>
+  <div class="admin-card"><div class="admin-card-head"><div><h3>Workspace status</h3><p>Supabase Auth, cloud profiles and private file storage</p></div><span class="admin-status-dot">● Cloud connected</span></div>
+  <div class="admin-info-grid"><div><small>Signed in as</small><b>${escapeHtml(activeProfile.displayName)} · Administrator</b></div><div><small>Profile storage</small><b>Supabase Postgres</b></div><div><small>File storage</small><b>Private Storage bucket</b></div></div>
+  <button class="admin-primary" data-admin-jump="users">Manage accounts →</button></div>`;
+  users.innerHTML=`<div class="admin-section-intro"><div><h3>Cloud account management</h3><p>Users register through the workspace sign-up form. Passwords and email verification are handled by Supabase Auth.</p></div><span class="admin-count">${localProfiles.length} accounts</span></div>
+  <div class="admin-card"><h4>Onboard a user</h4><p class="admin-muted">Ask the person to open Logic Nest Workspace and choose “Create profile”. Once they verify their email and sign in, their cloud account appears here. You can then assign a role and application access.</p></div>
+  <div class="admin-card"><h4>Registered accounts</h4><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Account</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead><tbody id="adminUserRows"></tbody></table></div></div>`;
+  renderAdminUserRows(root);
+  perms.innerHTML=`<div class="admin-section-intro"><div><h3>Application permissions</h3><p>These permissions are stored server-side and are not editable by ordinary users.</p></div></div>
+  <div class="admin-card"><label class="admin-select-label">Select an account<select id="permissionProfile">${localProfiles.map(p=>`<option value="${escapeHtml(p.id)}">${escapeHtml(p.displayName)} · ${escapeHtml(p.email||'')}</option>`).join('')}</select></label>
+  <div id="permissionChoices" class="permission-grid"></div><div class="admin-permission-actions"><button class="admin-secondary" id="allowAllApps">Allow all</button><button class="admin-secondary" id="denyAllApps">Clear all</button><button class="admin-primary" id="saveAppPermissions">Save permissions</button></div>
+  <p class="admin-muted">Administrators always retain full access. Regular users can only read their own permission rows.</p></div>`;
+  const select=$('#permissionProfile',root),choices=$('#permissionChoices',root);
+  const drawPerms=()=>{
+    const p=localProfiles.find(x=>x.id===select.value);
+    choices.innerHTML=APP_ACCESS_LIST.map(([id,label])=>`<label class="permission-item"><input type="checkbox" value="${id}" ${p?.appAccess?.includes(id)?'checked':''} ${p?.role==='admin'?'disabled':''}><span>${label}</span></label>`).join('');
+    if(p?.role==='admin')choices.insertAdjacentHTML('beforeend','<div class="admin-muted permission-hint">Administrator profiles automatically receive every app permission.</div>');
+  };
+  select.addEventListener('change',drawPerms);drawPerms();
+  $('#allowAllApps',root).onclick=()=>$$('input[type=checkbox]',choices).forEach(x=>x.checked=true);
+  $('#denyAllApps',root).onclick=()=>$$('input[type=checkbox]',choices).forEach(x=>x.checked=false);
+  $('#saveAppPermissions',root).onclick=async()=>{
+    const p=localProfiles.find(x=>x.id===select.value);if(!p)return;
+    if(p.role==='admin'){showToast('Administrators always retain app access');return}
+    const enabled=new Set($$('input[type=checkbox]:checked',choices).map(x=>x.value));
+    const results=await Promise.all(APP_ACCESS_LIST.map(([appId])=>supabaseClient.rpc('workspace_admin_set_app_permission',{
+      p_user_id:p.id,p_app_id:appId,p_enabled:enabled.has(appId)
+    })));
+    const failed=results.find(x=>x.error);
+    if(failed){showToast(failed.error.message||'Could not save app permissions');return}
+    p.appAccess=[...enabled];
+    if(activeProfile.id===p.id){activeProfile.appAccess=[...enabled];applyAppAccessVisibility()}
+    showToast('Cloud app permissions saved');renderAdminUserRows(root);
+  };
+  const cfg=loadWorkspaceSettings();
+  workspace.innerHTML=`<div class="admin-section-intro"><div><h3>Workspace preferences</h3><p>These appearance preferences sync to the signed-in administrator account.</p></div></div>
+  <form class="admin-card admin-create-form" id="workspaceForm"><div class="admin-form-grid">
+  <label>Workspace name<input name="workspaceName" maxlength="32" value="${escapeHtml(cfg.workspaceName||'Logic Nest')}"></label>
+  <label>Welcome message<input name="welcomeText" maxlength="110" value="${escapeHtml(cfg.welcomeText||'Launch your favorite applications and open your Windows desktop from one place.')}"></label>
+  <label>Accent color<select name="accent"><option value="#62a7ff">Blue</option><option value="#8b7cf6">Violet</option><option value="#26b99a">Green</option><option value="#e49a45">Amber</option><option value="#e46d9b">Rose</option></select></label>
+  </div><button class="admin-primary" type="submit">Save cloud preferences</button></form>
+  <div class="admin-card"><h4>Workspace infrastructure</h4><div class="admin-info-grid"><div><small>Product</small><b>Logic Nest Workspace</b></div><div><small>Authentication</small><b>Supabase Auth</b></div><div><small>Database access</small><b>Row Level Security</b></div></div></div>`;
+  if(cfg.accent)$('select[name="accent"]',workspace).value=cfg.accent;
+  $('#workspaceForm',workspace).addEventListener('submit',async e=>{
+    e.preventDefault();const form=e.currentTarget;
+    const next={workspaceName:form.elements.workspaceName.value.trim()||'Logic Nest',welcomeText:form.elements.welcomeText.value.trim()||'Welcome to your workspace.',accent:form.elements.accent.value};
+    if(await saveWorkspaceSettings(next)){applyWorkspaceSettings();const greeting=$('.welcome p');if(greeting)greeting.textContent=next.welcomeText;showToast('Cloud preferences saved')}
+  });
+  $$('[data-admin-jump]',overview).forEach(b=>b.onclick=()=>{$('[data-admin-tab="'+b.dataset.adminJump+'"]',root).click()});
+}
+function renderAdminUserRows(root){
+  const tbody=$('#adminUserRows',root);if(!tbody)return;
+  tbody.innerHTML=localProfiles.map(p=>{
+    const isSelf=p.id===activeProfile?.id;
+    return `<tr><td><div class="admin-user-cell"><span class="admin-mini-avatar">${escapeHtml(p.avatar||'🧠')}</span><span><b>${escapeHtml(p.displayName||'Unnamed')}</b><small>${escapeHtml(p.email||'No email')}</small></span></div></td>
+    <td><select data-role-for="${escapeHtml(p.id)}" ${isSelf?'disabled':''}><option value="user" ${p.role!=='admin'?'selected':''}>User</option><option value="admin" ${p.role==='admin'?'selected':''}>Admin</option></select></td>
+    <td><span class="admin-state ${p.enabled?'on':'off'}">${p.enabled?'Active':'Disabled'}</span></td>
+    <td><div class="admin-actions"><button data-toggle-user="${escapeHtml(p.id)}" ${isSelf?'disabled':''}>${p.enabled?'Disable':'Enable'}</button></div></td></tr>`;
+  }).join('');
+  $$('[data-role-for]',tbody).forEach(sel=>sel.addEventListener('change',async()=>{
+    const p=localProfiles.find(x=>x.id===sel.dataset.roleFor);if(!p)return;
+    const {error}=await supabaseClient.rpc('workspace_admin_set_profile',{p_user_id:p.id,p_role:sel.value,p_is_disabled:!p.enabled});
+    if(error){showToast(error.message||'Role update failed');renderAdminDashboard(root);return}
+    showToast('Cloud account role updated');await renderAdminDashboard(root);
+  }));
+  $$('[data-toggle-user]',tbody).forEach(btn=>btn.addEventListener('click',async()=>{
+    const p=localProfiles.find(x=>x.id===btn.dataset.toggleUser);if(!p)return;
+    const {error}=await supabaseClient.rpc('workspace_admin_set_profile',{p_user_id:p.id,p_role:p.role,p_is_disabled:p.enabled});
+    if(error){showToast(error.message||'Account status update failed');return}
+    showToast(p.enabled?'Workspace access disabled':'Workspace access enabled');
+    await renderAdminDashboard(root);
+  }));
+}
+
+function setupAccount(win){
+  const name=$('#accountName',win),email=$('#accountEmail',win);
+  if(!activeProfile){showToast('Sign in to manage your cloud profile');return}
+  name.value=activeProfile.displayName||'';email.value=activeProfile.email||'';
+  $('#accountAvatar',win).value=activeProfile.avatar||'🧠';
+  $('#accountLocalStatus',win).textContent=activeProfile.isGuest
+    ?'Guest mode is temporary. Sign in to save a cloud profile.'
+    :'Your profile is saved to Logic Nest cloud services. Created '+new Date(activeProfile.createdAt||Date.now()).toLocaleDateString()+'.';
+  $('#saveAccountProfile',win).onclick=async()=>{
+    const next=name.value.trim();if(next.length<2){showToast('Display name must contain at least two characters');return}
+    if(activeProfile.isGuest){showToast('Sign in to save profile changes');return}
+    const previous={...activeProfile};
+    activeProfile.displayName=next;activeProfile.avatar=$('#accountAvatar',win).value;
+    const preferences={...(activeProfile.preferences||{}),avatar:activeProfile.avatar};
+    const {error}=await supabaseClient.rpc('workspace_update_my_profile',{
+      p_display_name:next,p_avatar_path:activeProfile.avatarPath||null,p_preferences:preferences
+    });
+    if(error){activeProfile=previous;showToast(error.message||'Profile update failed');return}
+    activeProfile.preferences=preferences;updateProfileUI();showToast('Cloud profile updated');
+  };
+  $('#openSwitchProfile',win).onclick=()=>signOut(true);
+  $('#changeAccountPassword',win).onclick=async()=>{
+    if(activeProfile.isGuest){showToast('Sign in before changing your password');return}
+    const next=$('#updatedPassword',win).value;
+    if(next.length<10){showToast('Use at least 10 characters for your new password');return}
+    try{
+      const {error}=await supabaseClient.auth.updateUser({password:next});
+      if(error)throw error;
+      $('#currentPassword',win).value='';$('#updatedPassword',win).value='';
+      showToast('Password updated by Supabase Auth');
+    }catch(err){showToast(err.message||'Could not update password')}
+  };
+  $('#deleteLocalProfile',win).onclick=()=>showToast('Account deletion is handled by the Logic Nest administrator to protect cloud files and account data.');
+}
+initAuth().catch(err=>{showAuth('signin');setAuthMessage(err.message||'Cloud authentication could not start.',true)});
+
 
 $$('[data-app]').forEach(card=>card.addEventListener('click',()=>openApp(card.dataset.app)));
 $$('[data-open]').forEach(b=>b.addEventListener('click',()=>openApp(b.dataset.open)));
