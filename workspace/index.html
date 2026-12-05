@@ -362,12 +362,12 @@ function setupControlCenter(win){
  $('#vmCreate',root).onclick=()=>panel.classList.add('show');
  $('#vmCreateClose',root).onclick=()=>panel.classList.remove('show');
  panel.addEventListener('click',e=>{if(e.target===panel)panel.classList.remove('show')});
- $('[data-vm-start]',root).forEach(b=>b.onclick=()=>{openApp('remote');const state=winState.get('remote');if(state){state.el.classList.remove('minimized');focusWin(state.el);showToast('Windows desktop preview launched — no VM host is connected')}});
- $('[data-vm-snapshot]',root).forEach(b=>b.onclick=()=>showToast('Snapshots need a connected virtualization host'));
- $('[data-vm-config]',root).forEach(b=>b.onclick=()=>showToast('VM hardware settings will be available when a VM host is connected'));
- $('[data-vm-linux]',root).forEach(b=>b.onclick=()=>showToast('Linux VM setup requires a connected virtualization host and OS image'));
- $('[data-vm-os]',root).forEach(b=>b.onclick=()=>{panel.classList.remove('show');showToast(b.dataset.vmOs+' profile selected — VM host required to install')});
- $('[data-vm-mode]',root).forEach(b=>b.onclick=()=>{const mode=b.dataset.vmMode;openApp('remote');const state=winState.get('remote');if(!state)return;const vm=state.el;vm.classList.remove('minimized');if(mode==='fullscreen'){vm.classList.add('maximized');focusWin(vm)}else if(mode==='window'){vm.classList.remove('maximized');focusWin(vm)}else{vm.classList.remove('maximized');focusWin(vm);showToast('Coherence preview: launch individual apps from the desktop; true app integration needs a VM host')}});
+ $$('[data-vm-start]',root).forEach(b=>b.onclick=()=>{openApp('remote');const state=winState.get('remote');if(state){state.el.classList.remove('minimized');focusWin(state.el);showToast('Windows desktop preview launched — no VM host is connected')}});
+ $$('[data-vm-snapshot]',root).forEach(b=>b.onclick=()=>showToast('Snapshots need a connected virtualization host'));
+ $$('[data-vm-config]',root).forEach(b=>b.onclick=()=>showToast('VM hardware settings will be available when a VM host is connected'));
+ $$('[data-vm-linux]',root).forEach(b=>b.onclick=()=>showToast('Linux VM setup requires a connected virtualization host and OS image'));
+ $$('[data-vm-os]',root).forEach(b=>b.onclick=()=>{panel.classList.remove('show');showToast(b.dataset.vmOs+' profile selected — VM host required to install')});
+ $$('[data-vm-mode]',root).forEach(b=>b.onclick=()=>{const mode=b.dataset.vmMode;openApp('remote');const state=winState.get('remote');if(!state)return;const vm=state.el;vm.classList.remove('minimized');if(mode==='fullscreen'){vm.classList.add('maximized');focusWin(vm)}else if(mode==='window'){vm.classList.remove('maximized');focusWin(vm)}else{vm.classList.remove('maximized');focusWin(vm);showToast('Coherence preview: launch individual apps from the desktop; true app integration needs a VM host')}});
 }
 
 function setupRemote(win){const root=$('#remoteDesktop',win),menu=$('#remoteStartMenu',root),quick=$('#remoteQuick',root),search=$('#remoteStartSearch',root);const closePanels=()=>{menu.classList.remove('show');quick.classList.remove('show')};
