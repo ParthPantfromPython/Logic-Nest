@@ -5,11 +5,11 @@ A modern coding-channel portfolio for **Logic Nest** — designed to showcase yo
 ## What is included
 ## Virtual Desktop Workspace
 
-Logic Nest also includes a standalone Windows-inspired virtual desktop at:
+Logic Nest also includes a cloud-connected Windows-inspired workspace:
 
 [`workspace/`](https://parthpantfrompython.github.io/Logic-Nest/workspace/)
 
-The workspace has a searchable app catalog, local demo profiles, movable app windows, favorites and a session center. See [workspace/README.md](workspace/README.md) for setup and limitations. It is a browser simulation only; it does not provide remote Windows compute or production authentication.
+The workspace uses Supabase Auth, cloud profiles, server-controlled app permissions, synchronized favorites/activity and a private per-user Cloud Drive. Its app windows are still browser simulations—not remote Windows machines or a VDI compute service. See [workspace/README.md](workspace/README.md) and the tracked SQL in [supabase/migrations](supabase/migrations/).
 
 
 - Polished responsive portfolio layout
