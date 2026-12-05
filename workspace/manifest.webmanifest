@@ -1,5 +1,5 @@
 {
-  "name": "Logic Nest Workspace",
+  "name": "Logic Nest Workspace — Cloud Edition",
   "short_name": "LN Workspace",
   "id": "./",
   "start_url": "./",
@@ -8,7 +8,7 @@
   "orientation": "any",
   "background_color": "#071326",
   "theme_color": "#071326",
-  "description": "A Windows-inspired virtual desktop, application launcher and local workspace demo from Logic Nest.",
+  "description": "A cloud-connected Logic Nest workspace with Supabase accounts, synchronized app preferences, favorites and private cloud files.",
   "categories": ["productivity", "utilities", "education"],
   "lang": "en",
   "icons": [
