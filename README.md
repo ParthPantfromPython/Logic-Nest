@@ -3,6 +3,14 @@
 A modern coding-channel portfolio for **Logic Nest** — designed to showcase your work, learning tracks, experiments, tutorials, and developer projects.
 
 ## What is included
+## Virtual Desktop Workspace
+
+Logic Nest also includes a standalone Windows-inspired virtual desktop at:
+
+[`workspace/`](https://parthpantfrompython.github.io/Logic-Nest/workspace/)
+
+The workspace has a searchable app catalog, local demo profiles, movable app windows, favorites and a session center. See [workspace/README.md](workspace/README.md) for setup and limitations. It is a browser simulation only; it does not provide remote Windows compute or production authentication.
+
 
 - Polished responsive portfolio layout
 - Customizable Logic Nest branding
