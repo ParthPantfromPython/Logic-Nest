@@ -98,24 +98,17 @@ set search_path = ''
 as $$
 declare
   v_name text;
-  v_role text;
 begin
   v_name := nullif(btrim(coalesce(new.raw_user_meta_data ->> 'display_name', '')), '');
   if v_name is null then
     v_name := split_part(coalesce(new.email, 'Logic Nest User'), '@', 1);
   end if;
 
-  -- Only the existing, verified Logic Nest owner account is seeded as initial admin.
-  -- Client-supplied user_metadata never decides authorization.
-  v_role := case
-    when lower(coalesce(new.email,'')) = 'pantparth021@gmail.com'
-      and new.email_confirmed_at is not null
-    then 'admin'
-    else 'user'
-  end;
-
+  -- Every self-service registration is a regular user.
+  -- Administrator access is only granted through the initial bootstrap seed
+  -- or a protected administrator operation.
   insert into public.workspace_profiles (id, email, display_name, role)
-  values (new.id, lower(new.email), left(v_name, 60), v_role)
+  values (new.id, lower(new.email), left(v_name, 60), 'user')
   on conflict (id) do nothing;
 
   insert into public.workspace_app_permissions (user_id, app_id, enabled)
@@ -145,8 +138,12 @@ select
     'Logic Nest User'
   ), 60),
   case
-    when lower(u.email) = 'pantparth021@gmail.com'
-      and u.email_confirmed_at is not null
+    when u.id = (
+      select id from auth.users
+      where email_confirmed_at is not null
+      order by created_at asc
+      limit 1
+    )
     then 'admin'
     else 'user'
   end
